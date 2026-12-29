@@ -1,0 +1,232 @@
+/* =========================
+GLOBAL
+========================= */
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:Inter, sans-serif;
+}
+
+/* =========================
+SIDEBAR
+========================= */
+
+.sidebar{
+width:240px;
+height:100vh;
+background:linear-gradient(180deg,#0f0f0f,#161616);
+color:white;
+
+position:fixed;
+left:0;
+top:0;
+
+padding-top:70px;
+
+transition:transform 0.35s ease;
+
+z-index:1000;
+}
+
+/* sidebar hidden */
+
+body.sidebar-collapsed .sidebar{
+transform:translateX(-100%);
+}
+
+/* =========================
+LOGO
+========================= */
+
+.sidebar-logo{
+position:absolute;
+top:18px;
+left:22px;
+font-size:22px;
+font-weight:700;
+letter-spacing:1px;
+color:white;
+}
+
+/* =========================
+MENU
+========================= */
+
+.sidebar-menu{
+display:flex;
+flex-direction:column;
+gap:8px;
+padding:20px;
+}
+
+/* MENU ITEM */
+
+.sidebar-item{
+display:flex;
+align-items:center;
+gap:14px;
+
+padding:12px 16px;
+
+border-radius:10px;
+
+color:#bdbdbd;
+text-decoration:none;
+
+font-size:15px;
+
+transition:all 0.25s ease;
+}
+
+.sidebar-item svg{
+font-size:18px;
+}
+
+/* hover */
+
+.sidebar-item:hover{
+background:#1e1e1e;
+color:white;
+transform:translateX(5px);
+}
+
+.sidebar-item:hover svg{
+color:#4dabf7;
+}
+
+/* =========================
+CONTENT
+========================= */
+
+.admin-content{
+margin-left:240px;
+transition:margin 0.3s ease;
+padding:20px;
+margin-top:70px;
+}
+
+/* collapsed */
+
+body.sidebar-collapsed .admin-content{
+margin-left:0;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+.admin-navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:70px;
+
+background:white;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+padding:0 20px;
+
+box-shadow:0 2px 8px rgba(0,0,0,0.08);
+
+z-index:1100;
+}
+
+/* =========================
+SCROLLBAR
+========================= */
+
+.sidebar-menu::-webkit-scrollbar{
+width:4px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb{
+background:#333;
+border-radius:10px;
+}
+
+/* =========================
+TABLET
+========================= */
+
+@media (max-width:1024px){
+
+.sidebar{
+transform:translateX(-100%);
+}
+
+body.sidebar-open .sidebar{
+transform:translateX(0);
+}
+
+.admin-content{
+margin-left:0;
+}
+
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media (max-width:768px){
+
+.sidebar{
+width:240px;
+}
+
+.sidebar-item{
+font-size:14px;
+padding:11px 14px;
+}
+
+.sidebar-item svg{
+font-size:16px;
+}
+
+}
+
+/* =========================
+OVERLAY
+========================= */
+
+.sidebar-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.5);
+
+z-index:900;
+
+display:none;
+}
+
+body.sidebar-open .sidebar-overlay{
+display:block;
+}
+
+body.sidebar-open .sidebar::after{
+opacity:1;
+pointer-events:auto;
+}
+/* MOBILE SIDEBAR */
+
+@media (max-width:1024px){
+
+.sidebar{
+transform:translateX(-100%);
+}
+
+body.sidebar-open .sidebar{
+transform:translateX(0);
+}
+
+}

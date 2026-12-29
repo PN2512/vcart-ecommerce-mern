@@ -1,0 +1,24 @@
+.ai-container {
+  position: fixed;
+  bottom: 20px; /* default for small screens */
+  left: 2%;
+  z-index: 1000; /* ensures it's above other elements */
+}
+
+.ai-image {
+  width: 100px;
+  cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .ai-container {
+    bottom: 40px; /* md screens */
+  }
+}
+
+@media (min-width: 1024px) {
+  .ai-container {
+    bottom: 20px; /* lg screens */
+  }
+}

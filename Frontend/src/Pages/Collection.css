@@ -1,0 +1,375 @@
+/* ================================
+   GENERAL LAYOUT
+================================ */
+
+.collectionPage {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-color); /* dynamic bg */
+  color: var(--text-color);          /* dynamic text */
+}
+
+.collectionTitle {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--text-color); /* dynamic */
+}
+
+/* Top Search + Sort */
+.topBar {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.topBar input.searchBar {
+  padding: 8px 12px;
+  font-size: 16px;
+  width: 250px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.topBar select.sortSelect {
+  padding: 8px 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* ================================
+   LAYOUT
+================================ */
+
+.collectionLayout {
+  display: flex;
+  gap: 20px;
+}
+
+.filters {
+  flex: 1;
+  max-width: 200px;
+  padding: 10px;
+  border-right: 1px solid #eee;
+}
+
+.filters h4 {
+  margin-top: 15px;
+  color: var(--text-color);
+}
+
+/* Category spacing */
+.filters label {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 12px;
+  gap: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--text-color);
+}
+
+.filters input[type="radio"] {
+  margin-right: 4px;
+}
+
+.filters input[type="range"] {
+  width: 100%;
+}
+
+/* ================================
+   PRODUCTS GRID
+================================ */
+
+.productsGrid {
+  flex: 4;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ================================
+   PRODUCT CARD
+================================ */
+
+.productCard {
+  background-color: var(--bg-color); /* dynamic card bg */
+  color: var(--text-color);          /* dynamic text */
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.productCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ================================
+   PRODUCT IMAGE
+================================ */
+
+.productImage {
+  position: relative;
+  overflow: hidden;
+}
+
+.productImage img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.productImage:hover img {
+  transform: scale(1.05);
+}
+
+/* ================================
+   WISHLIST BUTTON
+================================ */
+
+.wishlistBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: rgba(255,255,255,0.9);
+  border: none;
+  padding: 6px;
+  font-size: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  color: var(--text-color);
+}
+
+.wishlistBtn:hover {
+  transform: scale(1.2);
+}
+
+/* ================================
+   PRODUCT BUTTONS
+================================ */
+
+.productButtons {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: absolute;
+  bottom: -60px;
+  left: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.95);
+}
+
+.productImage:hover .productButtons {
+  bottom: 10px;
+}
+
+.productButtons button {
+  flex: 1;
+  min-width: 100px;
+  padding: 12px 0;
+  font-size: 15px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Add to cart */
+.addCartBtn {
+  background-color: #e63946;
+  color: #fff;
+}
+
+.addCartBtn:hover {
+  background-color: #c5303f;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Buy now */
+.buyNowBtn {
+  background-color: #43aa8b;
+  color: #fff;
+}
+
+.buyNowBtn:hover {
+  background-color: #369772;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ================================
+   PRODUCT INFO
+================================ */
+
+.productInfo {
+  padding: 10px 15px;
+  text-align: center;
+  color: var(--text-color); /* dynamic */
+}
+
+.productName {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.productPrice {
+  color: #e63946;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+/* ----------- Large Tablet ----------- */
+
+@media (max-width: 1024px) {
+
+  .collectionLayout {
+    gap: 15px;
+  }
+
+  .filters {
+    max-width: 180px;
+  }
+
+  .productsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+}
+
+/* ----------- Tablet ----------- */
+
+@media (max-width: 768px) {
+
+  .topBar {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .topBar input.searchBar {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .topBar select.sortSelect {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .collectionLayout {
+    flex-direction: column;
+  }
+
+  .filters {
+    max-width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+  }
+
+  .productsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+/* ----------- Mobile (480px) ----------- */
+@media (max-width: 480px) {
+
+  .collectionPage {
+    padding: 14px;
+  }
+
+  /* 2 products per row like real stores */
+  .productsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  /* Product Card */
+  .productCard {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  /* Buttons always visible */
+  .productButtons {
+    position: static;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: transparent;
+  }
+
+  /* Button base style */
+  .productButtons button {
+    width: 100%;
+    font-size: 13px;
+    padding: 9px 8px;
+    border-radius: 8px;
+    font-weight: 500;
+    min-width: auto;
+  }
+
+  /* Add to Cart Button */
+  .addCartBtn {
+    background: #e63946;
+    color: #fff;
+  }
+
+  .addCartBtn:active {
+    transform: scale(0.96);
+  }
+
+  /* Buy Now Button */
+  .buyNowBtn {
+    background: #2a9d8f;
+    color: #fff;
+  }
+
+  .buyNowBtn:active {
+    transform: scale(0.96);
+  }
+
+  /* Product info */
+  .productInfo {
+    padding: 8px 10px;
+  }
+
+  .productName {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .productPrice {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Wishlist icon */
+  .wishlistBtn {
+    top: 6px;
+    right: 6px;
+    padding: 6px;
+    font-size: 15px;
+  }
+
+}

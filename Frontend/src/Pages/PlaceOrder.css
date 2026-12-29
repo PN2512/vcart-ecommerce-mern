@@ -1,0 +1,173 @@
+/* PAGE WRAPPER */
+
+.placeorder{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:40px 0;
+display:flex;
+gap:40px;
+align-items:flex-start;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+/* LEFT SIDE DELIVERY FORM */
+
+.delivery{
+flex:2;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.delivery h2{
+margin-bottom:20px;
+font-size:22px;
+font-weight:600;
+color:#222;
+}
+
+
+/* INPUT STYLING */
+
+.delivery input{
+width:100%;
+padding:12px 14px;
+margin-bottom:15px;
+border:1px solid #ddd;
+border-radius:6px;
+font-size:14px;
+transition:all 0.2s ease;
+}
+
+.delivery input:focus{
+border-color:#000;
+outline:none;
+box-shadow:0 0 4px rgba(0,0,0,0.2);
+}
+
+
+/* TWO INPUT ROW */
+
+.two{
+display:flex;
+gap:15px;
+}
+
+.two input{
+flex:1;
+}
+
+
+/* RIGHT SIDE CART SUMMARY */
+
+.cart-total{
+flex:1;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 4px 15px rgba(0,0,0,0.08);
+position:sticky;
+top:20px;
+height:fit-content;
+}
+
+.cart-total h2{
+font-size:20px;
+margin-bottom:20px;
+color:#222;
+}
+
+
+/* SUMMARY ROW */
+
+.summary-row{
+display:flex;
+justify-content:space-between;
+margin-bottom:12px;
+font-size:15px;
+color:#555;
+}
+
+.summary-row.total{
+border-top:1px solid #eee;
+padding-top:12px;
+margin-top:10px;
+font-size:18px;
+font-weight:600;
+color:#000;
+}
+
+
+/* PAYMENT METHOD */
+
+.payment-method{
+display:flex;
+gap:10px;
+margin-top:15px;
+margin-bottom:25px;
+}
+
+.payment-method button{
+flex:1;
+padding:12px;
+border-radius:6px;
+border:1px solid #ddd;
+background:white;
+cursor:pointer;
+font-weight:500;
+transition:all 0.2s ease;
+}
+
+.payment-method button:hover{
+border-color:#000;
+}
+
+.payment-method button.active{
+background:#000;
+color:white;
+border-color:#000;
+}
+
+
+/* PLACE ORDER BUTTON */
+
+.place-order-btn{
+width:100%;
+padding:14px;
+background:#000;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:all 0.25s ease;
+}
+
+.place-order-btn:hover{
+background:#333;
+transform:translateY(-1px);
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.placeorder{
+flex-direction:column;
+}
+
+.cart-total{
+position:relative;
+top:0;
+}
+
+.two{
+flex-direction:column;
+}
+
+}

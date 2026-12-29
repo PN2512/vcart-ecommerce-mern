@@ -1,0 +1,634 @@
+/* ================================
+   NAVBAR GLASS BACKGROUND
+================================ */
+.custom-navbar {
+  background: rgba(15, 32, 39, 0.95);
+  backdrop-filter: blur(15px);
+  padding: 18px 0;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+}
+
+/* Smooth shadow on hover */
+.custom-navbar:hover {
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ================================
+   LOGO TEXT
+================================ */
+.logo-text {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff !important;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.logo-text:hover {
+  color: #ffcc00 !important;
+  transform: scale(1.05);
+}
+
+
+/* ================================
+   IMAGE LOGO
+================================ */
+.img-logo {
+  height: 65px;
+  width: auto;
+  object-fit: contain;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  filter: drop-shadow(0 0 6px rgba(0, 255, 136, 0.5));
+}
+
+.img-logo:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 4px 14px rgba(0, 255, 136, 0.8));
+}
+
+
+/* ================================
+   NAV LINKS
+================================ */
+.custom-link {
+  padding: 8px 18px !important;
+  border-radius: 30px;
+  color: #fff !important;
+  font-weight: 500;
+  transition: all 0.4s ease;
+}
+
+.custom-link:hover {
+  background: #ffcc00;
+  color: #000 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4);
+}
+
+
+/* ================================
+   NAV ICONS
+================================ */
+.nav-icon {
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.nav-icon:hover {
+  color: #ffcc00;
+  transform: scale(1.2);
+}
+
+
+/* ================================
+   CART BADGE
+================================ */
+.cart-wrapper {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #ffcc00;
+  color: black;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+
+/* ================================
+   USER AVATAR
+================================ */
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #00ff88, #00c853);
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.user-avatar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.7);
+}
+
+
+/* ==========================================
+   HEADER WRAPPER (IMPORTANT FIX)
+   This ensures search comes below navbar
+========================================== */
+.header-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+
+/* ================================
+   SEARCH SECTION (Below Navbar)
+================================ */
+.search-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 25px 0;
+}
+
+/* SEARCH INPUT STYLE */
+.search-wrapper input {
+  width: 80%;
+  padding: 16px 25px;
+  border-radius: 40px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: white;
+
+  background: linear-gradient(90deg, #1f4037, #0f2027);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+  transition: all 0.3s ease;
+}
+
+/* Placeholder */
+.search-wrapper input::placeholder {
+  color: #cfd8dc;
+  letter-spacing: 0.5px;
+}
+
+/* Focus Effect */
+.search-wrapper input:focus {
+  transform: scale(1.02);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ================================
+   RESPONSIVE IMPROVEMENT
+================================ */
+@media (max-width: 768px) {
+  .search-wrapper input {
+    width: 90%;
+  }
+
+  .logo-text {
+    font-size: 20px;
+  }
+
+  .img-logo {
+    height: 50px;
+  }
+}
+
+
+/* =========================================
+   FORCE NAVBAR TO STACK CONTENT VERTICALLY
+========================================= */
+
+/* Make navbar container vertical */
+.custom-navbar .container {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Make collapse section full width */
+.custom-navbar .navbar-collapse {
+  width: 100%;
+}
+
+/* Make search take full row */
+.custom-navbar .search-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+/* Keep search input 80% */
+.custom-navbar .search-wrapper input {
+  width: 60%;
+}
+.navbar-column-layout .container {
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar-top-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-search-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.navbar-search-row input {
+  width: 60%;
+}
+
+/* Professional Search Input for Dark Navbar */
+.pro-search-input {
+  width: 80%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  outline: none;
+  font-size: 15px;
+  padding: 12px 20px;
+
+  background-color: #111;   /* dark input */
+  color: #fff;
+
+  border-radius: 50px;
+
+  /* Light glow shadow for dark bg */
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.08);
+
+  transition: all 0.3s ease;
+}
+
+/* Placeholder */
+.pro-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Hover */
+.pro-search-input:hover {
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.15);
+}
+
+/* Focus */
+.pro-search-input:focus {
+  border: 1px solid rgba(0, 255, 136, 0.6);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+  background-color: #161616;
+}
+
+
+
+.user-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  width: 160px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  padding: 8px 0;
+  z-index: 999;
+}
+
+.dropdown-item-custom {
+  padding: 8px 15px;
+  display: block;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.dropdown-item-custom:hover {
+  background: #f1f1f1;
+}
+
+.logout {
+  color: red;
+  cursor: pointer;
+}
+
+
+/* Navbar slide down on load */
+.custom-navbar {
+  animation: navbarSlide 0.6s ease forwards;
+}
+
+@keyframes navbarSlide {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+
+/* custom-link  */
+.custom-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.custom-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 0%;
+  height: 2px;
+  background: black;
+  transition: 0.4s ease;
+  transform: translateX(-50%);
+}
+
+.custom-link:hover::after {
+  width: 60%;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background: white;
+  border-radius: 12px;
+  width: 170px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  padding: 10px 0;
+  z-index: 999;
+
+  animation: dropdownFade 0.3s ease forwards;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* cart */
+/* ================================
+   REAL WEBSITE STYLE CART BADGE
+================================ */
+
+/* ================================
+   PREMIUM CART BADGE DESIGN
+================================ */
+
+.cart-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-icon {
+  font-size: 22px;
+}
+
+/* Cart Badge */
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: #fff;
+
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 2px solid #0f2027;
+
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Smooth hover bounce */
+.cart-wrapper:hover .cart-badge {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(255, 65, 108, 0.6);
+}
+
+
+/* nav icon style apply okay */
+.nav-icon {
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-icon:hover {
+  color: #ffcc00;
+  transform: translateY(-3px) scale(1.2);
+}
+
+
+.navbar-search-row {
+  animation: searchSlide 0.4s ease forwards;
+}
+
+@keyframes searchSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.navbar-scrolled {
+  padding: 10px 0 !important;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+}
+
+.user-menu{
+position:absolute;
+top:45px;
+right:0;
+background:white;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+border-radius:6px;
+display:flex;
+flex-direction:column;
+min-width:120px;
+z-index:100;
+}
+
+.user-menu a,
+.user-menu span{
+padding:10px;
+cursor:pointer;
+text-decoration:none;
+color:black;
+}
+
+.user-menu a:hover,
+.user-menu span:hover{
+background:#f2f2f2;
+}
+
+/* =================================
+   MOBILE RESPONSIVE FIX (0px - 480px)
+================================= */
+
+@media (max-width: 480px) {
+
+  /* Navbar container */
+  .custom-navbar .container {
+    flex-direction: column;
+    padding: 10px 15px;
+  }
+
+  /* Top row items */
+  .navbar-top-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Logo */
+  .img-logo {
+    height: 45px;
+  }
+
+  .logo-text {
+    font-size: 18px;
+  }
+
+  /* Nav links */
+  .custom-link {
+    padding: 6px 10px !important;
+    font-size: 14px;
+  }
+
+  /* Icons */
+  .nav-icon {
+    font-size: 22px;
+  }
+
+  /* Cart badge */
+  .cart-badge {
+    top: -5px;
+    right: -6px;
+    font-size: 9px;
+    height: 16px;
+  }
+
+  /* Search row */
+  .navbar-search-row {
+    margin-top: 10px;
+  }
+
+  /* Search input */
+  .pro-search-input {
+    width: 95%;
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  /* Dropdown fix */
+  .user-dropdown {
+    right: -20px;
+    width: 150px;
+  }
+
+}
+
+
+
+/* =================================
+   TABLET RESPONSIVE FIX (481px - 768px)
+================================= */
+
+@media (max-width: 768px) {
+
+  .navbar-top-row {
+    flex-wrap: wrap;
+  }
+
+  .img-logo {
+    height: 55px;
+  }
+
+  .logo-text {
+    font-size: 20px;
+  }
+
+  .nav-icon {
+    font-size: 24px;
+  }
+
+  .pro-search-input {
+    width: 85%;
+  }
+
+}
+
+
+
+/* =================================
+   SMALL LAPTOP FIX (769px - 1024px)
+================================= */
+
+@media (max-width: 1024px) {
+
+  .pro-search-input {
+    width: 70%;
+  }
+
+  .nav-icon {
+    font-size: 26px;
+  }
+
+}
+
+/* index.css or App.css */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+button {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  transition: all 0.3s ease;
+}
+
+nav {
+  background-color: var(--nav-color);
+  color: var(--nav-text-color);
+}

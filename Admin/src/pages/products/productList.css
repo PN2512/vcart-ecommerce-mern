@@ -1,0 +1,52 @@
+/* ===============================
+   PRODUCT PAGE
+================================ */
+.product-page {
+  padding: 25px;
+  background: #f8f9fc;
+  min-height: 100vh;
+}
+
+/* Card */
+.card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Table scroll */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 992px) {
+
+  .product-page {
+    padding: 15px;
+  }
+
+  .card {
+    margin: 0 5px;
+  }
+
+}
+
+@media (max-width: 576px) {
+
+  .product-page {
+    padding: 10px;
+  }
+
+}

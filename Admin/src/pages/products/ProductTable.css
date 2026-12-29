@@ -1,0 +1,171 @@
+/* ===============================
+   TABLE DESIGN
+================================ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  background: white;
+}
+
+/* Header */
+th {
+  background: #f1f3f5;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Cells */
+th,
+td {
+  text-align: left;
+  vertical-align: middle;
+  padding: 10px;
+  word-wrap: break-word;
+  border-bottom: 1px solid #eee;
+}
+
+/* Hover effect */
+.table-hover tbody tr:hover {
+  background: #f8f9fa;
+  transition: background 0.2s;
+}
+
+/* Product image */
+.product-img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+
+.btn-primary {
+  background: #4c6ef5;
+  border: none;
+}
+
+.btn-danger {
+  background: #fa5252;
+  border: none;
+}
+
+.btn-success {
+  background: #37b24d;
+  border: none;
+}
+
+/* Hover effects */
+
+.btn-primary:hover {
+  background: #3b5bdb;
+}
+
+.btn-danger:hover {
+  background: #e03131;
+}
+
+.btn-success:hover {
+  background: #2f9e44;
+}
+
+/* ===============================
+   MOBILE RESPONSIVE TABLE
+================================ */
+
+@media (max-width: 576px) {
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+
+  tr {
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    background: white;
+  }
+
+  td {
+    border: none;
+    position: relative;
+    padding-left: 50%;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  td::before {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 45%;
+    white-space: nowrap;
+    font-weight: bold;
+    color: #555;
+    content: attr(data-label);
+  }
+
+  .product-img {
+    width: 40px;
+    height: 40px;
+  }
+
+}
+
+
+/* ===============================
+   BUTTON SPACING FIX
+================================ */
+
+td .btn {
+  margin-right: 6px;
+  margin-bottom: 8px;
+}
+
+/* ===============================
+   TABLET + MOBILE BUTTON FIX
+================================ */
+
+@media (max-width: 992px) {
+
+  /* stack buttons vertically */
+  td .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+}
+
+/* ===============================
+   SMALL MOBILE EXTRA SPACE
+================================ */
+
+@media (max-width: 576px) {
+
+  td .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 6px;
+    font-size: 13px;
+  }
+
+}

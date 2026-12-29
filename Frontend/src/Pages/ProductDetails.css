@@ -1,0 +1,381 @@
+/* ===============================
+   CONTAINER
+================================ */
+
+.details-container {
+  padding: 40px 5%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-color); /* dynamic background */
+  color: var(--text-color);    /* dynamic text color */
+  animation: fadeIn 0.5s ease;
+}
+
+
+/* ===============================
+   BACK BUTTON
+================================ */
+
+.back-btn {
+  margin-bottom: 25px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--text-color); /* dynamic */
+  transition: all 0.3s;
+}
+
+.back-btn:hover {
+  color: #e63946;
+  transform: translateX(-5px);
+}
+
+
+/* ===============================
+   GRID LAYOUT
+================================ */
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+
+/* ===============================
+   IMAGE SECTION
+================================ */
+
+.images {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.images-main img {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain;
+  transition: 0.3s;
+}
+
+.images-main img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+
+/* ===============================
+   THUMBNAILS
+================================ */
+
+.thumbnails {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.thumbnails img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.thumbnails img:hover,
+.thumbnails img.active {
+  border: 2px solid #e63946;
+  transform: scale(1.1);
+}
+
+
+/* ===============================
+   PRODUCT INFO
+================================ */
+
+.info {
+  background: var(--bg-color); /* dynamic card bg */
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: slideInRight 0.5s ease;
+  color: var(--text-color); /* dynamic text */
+}
+
+
+/* TITLE */
+
+.info h2 {
+  font-size: 32px;
+  margin-bottom: 5px;
+  font-weight: 700;
+  color: var(--text-color); /* dynamic */
+}
+
+
+/* CATEGORY */
+
+.category {
+  color: gray; /* can keep gray or var(--text-color) if you want */
+  font-size: 14px;
+}
+
+
+/* PRICE */
+
+.price {
+  color: #e63946; /* keep emphasis red */
+  font-size: 28px;
+  font-weight: 700;
+}
+
+
+/* ===============================
+   BADGES
+================================ */
+
+.badges {
+  display: flex;
+  gap: 10px;
+}
+
+.badge {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 12px;
+  color: #fff;
+  animation: fadeIn 0.5s ease;
+}
+
+.badge.discount {
+  background: #ff6f61;
+}
+
+.badge.stock {
+  background: #555;
+}
+
+
+/* ===============================
+   DESCRIPTION
+================================ */
+
+.description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-color); /* dynamic */
+}
+
+
+/* ===============================
+   SIZE SELECTOR
+================================ */
+
+.sizes p {
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.size-btn {
+  padding: 10px 25px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  background: var(--bg-color); /* dynamic */
+  color: var(--text-color);   /* dynamic */
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-weight: 500;
+  min-width: 45px;
+  user-select: none;
+}
+
+.size-btn:hover {
+  border-color: #e63946;
+  background: #ffeaea;
+  transform: scale(1.05);
+}
+
+.size-btn.selected {
+  border-color: #28a745;
+  background: #e6f4ea;
+  color: #28a745;
+  font-weight: 700;
+}
+
+.size-btn .tick {
+  color: #28a745;
+  font-weight: bold;
+  margin-left: 8px;
+  font-size: 18px;
+}
+
+
+/* ===============================
+   BUTTONS
+================================ */
+
+.add-cart-btn,
+.wishlist-btn {
+  padding: 14px 25px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-right: 15px;
+  margin-top: 10px;
+}
+
+.add-cart-btn {
+  background: #e63946;
+  color: white;
+  border: none;
+}
+
+.add-cart-btn:hover {
+  background: #d32f2f;
+  transform: scale(1.05);
+}
+
+.add-cart-btn.disabled {
+  background: gray;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.wishlist-btn {
+  background: var(--bg-color); /* dynamic bg */
+  border: 2px solid #e63946;
+  color: #e63946;
+  user-select: none;
+}
+
+.wishlist-btn:hover {
+  background: #e63946;
+  color: white;
+  transform: scale(1.05);
+}
+
+
+/* ===============================
+   TABLET VIEW
+================================ */
+
+@media (max-width:1024px){
+
+  .details-grid{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .info{
+    text-align:center;
+  }
+
+  .badges{
+    justify-content:center;
+  }
+
+  .sizes{
+    text-align:center;
+  }
+
+  .images-main img{
+    max-height:400px;
+  }
+
+}
+
+
+/* ===============================
+   MOBILE VIEW
+================================ */
+
+@media (max-width:768px){
+
+  .images-main img{
+    max-height:300px;
+  }
+
+  .thumbnails img{
+    width:60px;
+    height:60px;
+  }
+
+  .info h2{
+    font-size:26px;
+  }
+
+  .price{
+    font-size:24px;
+  }
+
+}
+
+
+/* ===============================
+   SMALL MOBILE
+================================ */
+
+@media (max-width:480px){
+
+  .details-container{
+    padding:20px 5%;
+  }
+
+  .thumbnails{
+    gap:5px;
+  }
+
+  .size-btn{
+    padding:8px 12px;
+    margin-right:5px;
+  }
+
+  .add-cart-btn,
+  .wishlist-btn{
+    width:100%;
+    text-align:center;
+  }
+
+}
+
+
+/* ===============================
+   ANIMATIONS
+================================ */
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+  }
+  to{
+    opacity:1;
+  }
+}
+
+@keyframes slideInRight{
+  from{
+    opacity:0;
+    transform:translateX(50px);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}

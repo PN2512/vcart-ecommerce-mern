@@ -1,0 +1,213 @@
+/* Container */
+
+.cart-container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+  background-color: var(--bg-color); /* dynamic background */
+  color: var(--text-color);          /* dynamic text */
+}
+
+/* Title */
+
+.cart-container h1{
+  text-align:center;
+  margin-bottom:30px;
+  font-size:32px;
+  color: var(--text-color); /* dynamic */
+}
+
+/* Empty Cart */
+
+.cart-empty{
+  text-align:center;
+  padding:80px 20px;
+}
+
+.cart-empty button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  background:#000;
+  color:white;
+  cursor:pointer;
+  border-radius:6px;
+}
+
+/* Cart Item */
+
+.cart-item{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  border-bottom:1px solid #eee;
+  padding:20px 0;
+  transition:0.3s;
+}
+
+.cart-item:hover{
+  background: rgba(0,0,0,0.03); /* subtle hover for dark/light */
+}
+
+/* Product Image */
+
+.cart-item img{
+  width:110px;
+  height:110px;
+  object-fit:cover;
+  border-radius:10px;
+  background: #f5f5f5;
+}
+
+/* Details */
+
+.cart-details{
+  flex:1;
+}
+
+.cart-details h3{
+  margin:5px 0;
+  font-size:18px;
+  color: var(--text-color);
+}
+
+.cart-details p{
+  margin:4px 0;
+  color: #555; /* could use var(--text-color) if you want fully dynamic */
+}
+
+/* Quantity */
+
+.cart-qty{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:10px;
+}
+
+.cart-qty button{
+  padding:6px 12px;
+  border:none;
+  background-color: var(--btn-bg-color, #ddd); /* dynamic button bg */
+  color: var(--btn-text-color, #000);         /* dynamic button text */
+  cursor:pointer;
+  font-size:16px;
+  border-radius:4px;
+  transition: 0.2s;
+}
+
+.cart-qty button:hover{
+  background-color: var(--btn-hover-bg-color, #bbb);
+}
+
+.cart-qty span{
+  font-weight:bold;
+  color: var(--text-color); /* dynamic count text */
+}
+
+/* Remove Button */
+
+.remove-btn{
+  margin-top:10px;
+  background:#ff4d4d;
+  color:white;
+  border:none;
+  padding:6px 12px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+.remove-btn:hover{
+  background:#e60000;
+}
+
+/* Summary */
+
+.cart-summary{
+  margin-top:30px;
+  padding:20px;
+  border:1px solid #eee;
+  border-radius:10px;
+  background: rgba(0,0,0,0.03); /* dynamic subtle background */
+  max-width:350px;
+  margin-left:auto;
+  color: var(--text-color);
+}
+
+.cart-summary p{
+  margin:8px 0;
+}
+
+.cart-summary h3{
+  margin-top:10px;
+}
+
+.cart-summary button{
+  margin-top:15px;
+  width:100%;
+  padding:10px;
+  border:none;
+  background:#000;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.cart-summary button:hover{
+  background:#333;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width:768px){
+
+.cart-item{
+  flex-direction:column;
+  align-items:center;
+  padding:15px 0;
+}
+
+/* Image smaller */
+.cart-item img{
+  width:180px;
+  height:auto;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+
+/* Text closer */
+.cart-details{
+  width:100%;
+  text-align:center;
+}
+
+.cart-details h3{
+  font-size:18px;
+  margin-bottom:5px;
+}
+
+.cart-details p{
+  margin:3px 0;
+  font-size:15px;
+}
+
+/* Quantity center */
+.cart-qty{
+  justify-content:center;
+  margin-top:10px;
+}
+
+.cart-qty button{
+  width:35px;
+  height:35px;
+  font-size:18px;
+}
+
+/* Remove button smaller */
+.remove-btn{
+  margin-top:10px;
+  padding:8px 16px;
+  font-size:14px;
+}
+
+}

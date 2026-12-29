@@ -1,0 +1,113 @@
+/* ===============================
+   MODAL DESIGN
+================================ */
+
+.modal-content {
+  border-radius: 12px;
+  border: none;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+}
+
+/* Header */
+.modal-header {
+  background: linear-gradient(135deg,#343a40,#212529);
+  color: white;
+  border-bottom: none;
+}
+
+/* Body */
+.modal-body {
+  padding: 20px;
+  background: #fafafa;
+}
+
+/* Images */
+.modal-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Input */
+.form-control {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  padding: 10px;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #4c6ef5;
+  box-shadow: 0 0 0 0.15rem rgba(76,110,245,0.2);
+}
+
+/* Preview Images */
+.d-flex.flex-wrap img {
+  max-width: 120px;
+  height: auto;
+  margin-right: 10px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  padding: 4px;
+  background: white;
+  transition: transform 0.2s ease;
+}
+
+.d-flex.flex-wrap img:hover {
+  transform: scale(1.05);
+}
+
+/* Buttons */
+.btn {
+  border-radius: 8px;
+  padding: 6px 14px;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  border: none;
+}
+
+.btn-success {
+  background-color: #37b24d;
+  border: none;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 992px) {
+
+  .modal-dialog {
+    max-width: 90%;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .modal-dialog {
+    width: 100%;
+    margin: 0;
+  }
+
+  .modal-body {
+    padding: 10px;
+  }
+
+  .d-flex.flex-wrap img {
+    max-width: 90px;
+    margin-right: 5px;
+    margin-top: 5px;
+  }
+
+  .btn {
+    font-size: 14px;
+    padding: 5px 10px;
+  }
+
+}

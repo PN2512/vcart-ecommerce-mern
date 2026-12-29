@@ -1,0 +1,599 @@
+:root {
+  --bg-color: #ffffff;
+  --card-bg-color: #ffffff;
+  --image-bg-color: #f4f5f7;
+  --hover-bg-color: #f9fafb;
+
+  --text-color: #111827;
+  --category-color: #6b7280;
+  --border-color: #e5e7eb;
+
+  --btn-bg-color: #111827;
+  --btn-text-color: #ffffff;
+  --btn-hover-bg-color: #e63946;
+
+  --accent-color: #e63946;
+  --accent-hover: #c92a37;
+
+  --remove-btn-bg-color: #ef4444;
+  --remove-btn-text-color: #ffffff;
+  --remove-btn-hover-bg-color: #dc2626;
+
+  --qty-btn-bg: #f3f4f6;
+  --qty-btn-text: #111827;
+  --qty-btn-hover-bg: #e5e7eb;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+.vc-announcement-bar {
+  background: linear-gradient(90deg, #111827 0%, #1f2937 50%, #111827 100%);
+  color: #f9fafb;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-align: center;
+  padding: 0.45rem 1rem;
+}
+
+.vc-announcement-bar strong {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.vc-nav-search {
+  display: flex;
+  align-items: center;
+  background: rgba(128, 128, 128, 0.12);
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  gap: 0.45rem;
+  min-width: 210px;
+}
+
+.vc-nav-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.85rem;
+  width: 100%;
+  color: inherit;
+}
+
+.vc-nav-search input::placeholder {
+  color: inherit;
+  opacity: 0.65;
+}
+
+.vc-nav-search-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.vc-nav-search-btn:hover {
+  opacity: 1;
+}
+
+/* Modern Product Card */
+.vc-product-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  background: var(--card-bg-color);
+  color: var(--text-color);
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.vc-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.25);
+  border-color: rgba(230, 57, 70, 0.35);
+}
+
+.vc-product-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--image-bg-color);
+  overflow: hidden;
+}
+
+.vc-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vc-product-card:hover .vc-product-media img {
+  transform: scale(1.05);
+}
+
+.vc-badge-discount {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #e63946;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+}
+
+.vc-badge-best {
+  position: absolute;
+  top: 10px;
+  left: 68px;
+  background: #111827;
+  color: #fbbf24;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+}
+
+@media (max-width: 480px) {
+  .vc-badge-best {
+    top: 38px;
+    left: 10px;
+  }
+}
+
+.vc-wish-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  background: rgba(255, 255, 255, 0.9);
+  color: #111827;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.vc-wish-btn:hover,
+.vc-wish-btn.is-active {
+  background: #e63946;
+  color: #ffffff;
+  border-color: #e63946;
+  transform: scale(1.06);
+}
+
+.vc-quick-add-btn {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  border: none;
+  background: rgba(17, 24, 39, 0.92);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.2s ease;
+}
+
+.vc-product-card:hover .vc-quick-add-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.vc-quick-add-btn:hover {
+  background: #e63946;
+}
+
+.vc-product-body {
+  padding: 0.9rem 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.vc-product-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.vc-product-cat {
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.vc-product-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.vc-product-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.vc-product-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.vc-price-now {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #e63946;
+}
+
+.vc-price-was {
+  font-size: 0.84rem;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+@media (hover: none) {
+  .vc-quick-add-btn {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Card icon stack (Wishlist + Quick View) */
+.vc-card-icon-stack {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.vc-card-icon-stack .vc-wish-btn {
+  position: static;
+}
+
+@media (max-width: 480px) {
+  .vc-badge-best {
+    top: 38px;
+    left: 10px;
+  }
+}
+
+/* Responsive Product Grid & List View */
+.vc-responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .vc-responsive-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.vc-list-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.vc-product-card.is-list {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.vc-product-card.is-list .vc-product-media {
+  width: 190px;
+  flex-shrink: 0;
+  aspect-ratio: 4 / 4;
+}
+
+.vc-product-card.is-list .vc-product-body {
+  justify-content: center;
+  padding: 1.15rem 1.35rem;
+}
+
+@media (max-width: 576px) {
+  .vc-product-card.is-list {
+    flex-direction: column;
+  }
+  .vc-product-card.is-list .vc-product-media {
+    width: 100%;
+  }
+}
+
+/* Filter Pills & Active Chips */
+.vc-pill-filter {
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: transparent;
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.vc-pill-filter.is-active {
+  background: #e63946;
+  color: #ffffff;
+  border-color: #e63946;
+}
+
+.vc-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 57, 70, 0.4);
+  background: rgba(230, 57, 70, 0.1);
+  color: #e63946;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vc-size-pill {
+  min-width: 46px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vc-size-pill.is-active {
+  border: 2px solid #e63946;
+  background: rgba(230, 57, 70, 0.12);
+}
+
+/* Quick View Modal */
+.vc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.vc-modal-card {
+  position: relative;
+  width: min(820px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  background: var(--card-bg-color);
+  color: var(--text-color);
+  padding: 1.5rem;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.45);
+}
+
+.vc-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  background: transparent;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.vc-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 700px) {
+  .vc-modal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vc-modal-main-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.vc-modal-thumbs {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.vc-modal-thumbs img {
+  width: 56px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.vc-modal-thumbs img.is-active {
+  border: 2px solid #e63946;
+}
+
+.vc-modal-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e63946;
+}
+
+/* Slide-Over Cart Drawer */
+.vc-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 1250;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.vc-drawer-panel {
+  width: min(400px, 100%);
+  height: 100%;
+  background: var(--card-bg-color);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.3);
+}
+
+.vc-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.vc-drawer-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  background: transparent;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.vc-drawer-ship {
+  padding: 0.85rem 1.25rem;
+  background: rgba(128, 128, 128, 0.05);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.vc-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.vc-drawer-item {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.65rem;
+  border-radius: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.18);
+}
+
+.vc-drawer-item img {
+  width: 64px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.vc-drawer-foot {
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+/* AI Voice Assistant Popover */
+.vc-ai-panel {
+  position: fixed;
+  bottom: 92px;
+  left: 20px;
+  width: min(330px, calc(100vw - 40px));
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  background: var(--card-bg-color);
+  color: var(--text-color);
+  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.4);
+  z-index: 1200;
+}
+
+.vc-ai-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.vc-ai-transcript {
+  font-size: 0.82rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(230, 57, 70, 0.08);
+  margin-bottom: 0.65rem;
+}
+
+.vc-ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-height: 128px;
+  overflow-y: auto;
+}
+
+.ai-container.is-listening .ai-image {
+  filter: drop-shadow(0 0 12px #e63946);
+  transform: scale(1.08);
+}

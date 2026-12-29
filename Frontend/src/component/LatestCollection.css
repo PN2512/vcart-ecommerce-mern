@@ -1,0 +1,141 @@
+.latest-container{
+  padding:60px 5%;
+}
+
+.section-title{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:40px;
+  font-weight:600;
+  color: var(--text-color); /* dynamic text color */
+}
+
+/* GRID */
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+}
+
+/* PRODUCT CARD */
+
+.product-card{
+  background: var(--bg-color); /* dynamic card background */
+  border-radius:12px;
+  overflow:hidden;
+  transition:0.3s;
+  cursor:pointer;
+  color: var(--text-color); /* dynamic text color inside card */
+}
+
+.product-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.08);
+}
+
+/* IMAGE */
+
+.product-img{
+  width:100%;
+  height:280px;
+  overflow:hidden;
+  background:#f8f8f8; /* keep image background same */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.product-img img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:10px;
+  transition:0.4s;
+}
+
+.product-card:hover img{
+  transform:scale(1.05);
+}
+
+/* INFO */
+
+.product-info{
+  padding:15px;
+  text-align:left;
+  color: var(--text-color); /* dynamic text color */
+}
+
+.product-category{
+  font-size:13px;
+  color: gray; /* can keep gray or use var(--text-color) if you want dynamic */
+}
+
+.product-name{
+  font-size:15px;
+  margin:6px 0;
+  color: var(--text-color); /* dynamic product name color */
+}
+
+.product-price{
+  color: #e63946; /* keep red for emphasis, can also use var(--text-color) if needed */
+  font-weight:600;
+  font-size:16px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width:1024px){
+
+  .product-grid{
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+  }
+
+  .product-img{
+    height:250px;
+  }
+
+}
+
+@media (max-width:768px){
+
+  .product-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+
+  .section-title{
+    font-size:28px;
+  }
+
+  .product-img{
+    height:220px;
+  }
+
+}
+
+@media (max-width:480px){
+
+  .product-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+  }
+
+  .section-title{
+    font-size:24px;
+  }
+
+  .product-img{
+    height:180px;
+  }
+
+  .product-name{
+    font-size:14px;
+  }
+
+  .product-price{
+    font-size:15px;
+  }
+
+}

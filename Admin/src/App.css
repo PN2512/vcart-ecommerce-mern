@@ -1,0 +1,57 @@
+/* ===============================
+MAIN ADMIN CONTENT
+================================ */
+
+.admin-content{
+margin-left:240px;
+margin-top:60px;
+padding:25px;
+background:#f7f7f7;
+min-height:100vh;
+transition:all 0.3s ease;
+}
+
+/* sidebar collapsed */
+
+body.sidebar-collapsed .admin-content{
+margin-left:0;
+}
+
+/* ===============================
+TABLET
+================================ */
+
+@media (max-width:1024px){
+
+.admin-content{
+margin-left:0;
+padding:20px;
+}
+
+}
+
+/* ===============================
+MOBILE
+================================ */
+
+@media (max-width:768px){
+
+.admin-content{
+margin-left:0;
+margin-top:55px;
+padding:15px;
+}
+
+}
+
+/* ===============================
+SMALL MOBILE
+================================ */
+
+@media (max-width:480px){
+
+.admin-content{
+padding:10px;
+}
+
+}

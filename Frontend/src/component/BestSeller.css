@@ -1,0 +1,177 @@
+/* =========================
+   BEST SELLER PAGE
+========================= */
+
+.bestSellerPage{
+  padding:40px 15px;
+  max-width:1400px; /* makes section wider */
+  margin:auto;
+}
+
+.bestSellerTitle{
+  text-align:center;
+  font-weight:700;
+  margin-bottom:35px;
+  font-size:28px;
+}
+
+
+/* =========================
+   PRODUCT CARD
+========================= */
+
+.bestSellerCard{
+  background:#fff;
+  border-radius:14px;
+  overflow:hidden;
+  transition:all .3s ease;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  width:100%; /* ensures card fills column */
+}
+
+.bestSellerCard:hover{
+  transform:translateY(-6px);
+}
+
+
+/* =========================
+   PRODUCT IMAGE
+========================= */
+
+.bestSellerImg{
+  width:100%;
+  height:260px; /* slightly bigger image */
+  object-fit:contain;
+  display:block;
+  background-color:#f8f8f8;
+}
+
+
+/* =========================
+   PRODUCT INFO
+========================= */
+
+.bestSellerInfo{
+  padding:18px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  flex-grow:1;
+}
+
+
+/* PRODUCT NAME */
+
+.productName{
+  font-size:16px;
+  font-weight:500;
+  margin-bottom:6px;
+  text-align:center;
+  line-height:1.4;
+  width:100%;
+  word-break:break-word;
+  min-height:40px;
+}
+
+
+/* PRODUCT PRICE */
+
+.productPrice{
+  font-size:19px;
+  font-weight:700;
+  text-align:center;
+  /* color:#000; */
+}
+
+
+/* =========================
+   TABLET VIEW
+========================= */
+
+@media (max-width:1024px){
+
+  .bestSellerTitle{
+    font-size:24px;
+  }
+
+  .bestSellerImg{
+    height:230px;
+  }
+
+  .bestSellerInfo{
+    padding:14px;
+  }
+
+  .productName{
+    font-size:15px;
+  }
+
+  .productPrice{
+    font-size:17px;
+  }
+
+}
+
+
+/* =========================
+   MOBILE VIEW
+========================= */
+
+@media (max-width:768px){
+
+  .bestSellerPage{
+    padding:30px 10px;
+  }
+
+  .bestSellerTitle{
+    font-size:22px;
+    margin-bottom:25px;
+  }
+
+  .bestSellerCard{
+    border-radius:10px;
+  }
+
+  .bestSellerImg{
+    height:200px;
+  }
+
+  .bestSellerInfo{
+    padding:12px;
+  }
+
+  .productName{
+    font-size:14px;
+  }
+
+  .productPrice{
+    font-size:16px;
+  }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width:480px){
+
+  .bestSellerImg{
+    height:180px;
+  }
+
+  .productName{
+    font-size:13px;
+  }
+
+  .productPrice{
+    font-size:15px;
+  }
+
+}

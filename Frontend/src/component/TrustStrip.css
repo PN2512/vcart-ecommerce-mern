@@ -1,0 +1,141 @@
+.vc-trust-section {
+  padding: 3.5rem 0 1.5rem;
+}
+
+.vc-perks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 3.25rem;
+}
+
+.vc-perk-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 14px;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  background: rgba(128, 128, 128, 0.04);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.vc-perk-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(230, 57, 70, 0.45);
+}
+
+.vc-perk-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(230, 57, 70, 0.12);
+  color: #e63946;
+  flex-shrink: 0;
+}
+
+.vc-perk-card h4 {
+  margin: 0 0 0.15rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.vc-perk-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.72;
+}
+
+.vc-cat-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.vc-cat-kicker {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #e63946;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.vc-cat-header h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+}
+
+.vc-cat-viewall {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #e63946;
+}
+
+.vc-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.vc-cat-card {
+  position: relative;
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  text-decoration: none;
+  color: #ffffff;
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.35);
+}
+
+.vc-cat-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vc-cat-card:hover img {
+  transform: scale(1.07);
+}
+
+.vc-cat-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 30%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+.vc-cat-overlay span {
+  font-size: 0.78rem;
+  opacity: 0.88;
+}
+
+.vc-cat-overlay h3 {
+  margin: 0.2rem 0 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.vc-cat-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: #fbbf24;
+}

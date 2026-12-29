@@ -1,0 +1,167 @@
+/* ===============================
+   SALE BANNER CONTAINER
+================================ */
+
+.sale-banner{
+width:100%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:50px 60px;
+gap:40px;
+background:linear-gradient(90deg,#fde68a,#fbcfe8,#fdba74);
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+position:relative;
+overflow:hidden;
+flex-wrap:wrap;
+}
+
+/* ===============================
+   LEFT CONTENT
+================================ */
+
+.sale-content{
+max-width:500px;
+z-index:2;
+}
+
+.sale-off{
+font-size:48px;
+font-weight:800;
+color:#dc2626;
+margin-bottom:10px;
+}
+
+.sale-title{
+font-size:38px;
+font-weight:700;
+color:#1f2937;
+margin-bottom:15px;
+}
+
+.sale-text{
+font-size:18px;
+color:#374151;
+margin-bottom:25px;
+}
+
+/* ===============================
+   BUTTON
+================================ */
+
+.sale-btn{
+background:linear-gradient(90deg,#ef4444,#f97316);
+color:#fff;
+border:none;
+padding:12px 30px;
+font-size:16px;
+font-weight:600;
+border-radius:8px;
+cursor:pointer;
+transition:all 0.3s ease;
+}
+
+.sale-btn:hover{
+transform:scale(1.05);
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ===============================
+   IMAGE
+================================ */
+
+.sale-image-container{
+flex:1;
+display:flex;
+justify-content:center;
+}
+
+.sale-image{
+width:420px;
+max-width:100%;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* ===============================
+   DECORATION SHAPES
+================================ */
+
+.circle-yellow{
+position:absolute;
+top:-20px;
+right:-20px;
+width:120px;
+height:120px;
+background:#fde047;
+border-radius:50%;
+opacity:0.4;
+animation:pulse 4s infinite;
+}
+
+.circle-green{
+position:absolute;
+bottom:-40px;
+left:-40px;
+width:180px;
+height:180px;
+background:#bbf7d0;
+border-radius:50%;
+opacity:0.3;
+animation:pulse 4s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width:992px){
+
+.sale-banner{
+flex-direction:column;
+text-align:center;
+padding:40px;
+}
+
+.sale-image{
+width:100%;
+max-width:500px;
+}
+
+.sale-off{
+font-size:40px;
+}
+
+.sale-title{
+font-size:30px;
+}
+
+}
+
+@media (max-width:600px){
+
+.sale-off{
+font-size:32px;
+}
+
+.sale-title{
+font-size:26px;
+}
+
+.sale-text{
+font-size:16px;
+}
+
+.sale-btn{
+padding:10px 22px;
+font-size:14px;
+}
+
+}

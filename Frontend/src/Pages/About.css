@@ -1,0 +1,270 @@
+/* ===============================
+   GLOBAL ABOUT PAGE
+================================ */
+.about-page{
+width:100%;
+overflow:hidden;
+font-family: "Poppins", sans-serif;
+color:#333;
+background:#fff;
+}
+
+/* ===============================
+   HERO SECTION
+================================ */
+.hero-section{
+height:90vh;
+background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+url("https://images.unsplash.com/photo-1521335629791-ce4aec67dd47");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+
+.hero-title{
+font-size:3rem;
+font-weight:700;
+letter-spacing:1px;
+margin-bottom:10px;
+}
+
+.hero-subtitle{
+font-size:1.2rem;
+opacity:0.9;
+}
+
+.hero-btn{
+background:white;
+border:none;
+padding:12px 30px;
+font-weight:600;
+border-radius:30px;
+transition:0.3s;
+}
+
+.hero-btn:hover{
+background:#111;
+color:#fff;
+transform:translateY(-3px);
+}
+
+/* ===============================
+   COUNTER SECTION
+================================ */
+.counters-section{
+background:#f8f9fa;
+padding:80px 20px;
+}
+
+.counter-number{
+font-size:2.8rem;
+font-weight:700;
+color:#111;
+}
+
+.counter-label{
+font-size:1.1rem;
+color:#666;
+margin-top:10px;
+}
+
+/* ===============================
+   TIMELINE SECTION
+================================ */
+.timeline-section{
+padding:80px 20px;
+background:#fff;
+}
+
+.timeline-title{
+font-weight:700;
+}
+
+.timeline{
+position:relative;
+max-width:1000px;
+margin:auto;
+}
+
+.timeline::after{
+content:"";
+position:absolute;
+width:3px;
+background:#ddd;
+top:0;
+bottom:0;
+left:50%;
+margin-left:-1px;
+}
+
+.timeline-item{
+padding:20px 40px;
+position:relative;
+width:50%;
+}
+
+.timeline-item.left{
+left:0;
+text-align:right;
+}
+
+.timeline-item.right{
+left:50%;
+}
+
+.timeline-content{
+background:#fff;
+border-radius:10px;
+transition:0.3s;
+}
+
+.hover-shadow:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   TESTIMONIALS
+================================ */
+.testimonials-section{
+padding:80px 20px;
+background:#f8f9fa;
+}
+
+.testimonials-section h2{
+font-weight:700;
+margin-bottom:40px;
+}
+
+.video-carousel video{
+width:100%;
+max-width:500px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ===============================
+   CTA SECTION
+================================ */
+.cta-section{
+padding:80px 20px;
+background:linear-gradient(135deg,#111,#333);
+}
+
+.cta-title{
+font-weight:700;
+margin-bottom:20px;
+}
+
+.cta-btn{
+padding:12px 35px;
+border-radius:30px;
+font-weight:600;
+transition:0.3s;
+border:none;
+}
+
+.cta-btn:hover{
+background:#111;
+color:white;
+transform:translateY(-3px);
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width:992px){
+
+.hero-title{
+font-size:2.5rem;
+}
+
+.timeline::after{
+left:20px;
+}
+
+.timeline-item{
+width:100%;
+padding-left:60px;
+padding-right:25px;
+text-align:left;
+}
+
+.timeline-item.right{
+left:0;
+}
+
+.timeline-item.left{
+text-align:left;
+}
+
+}
+
+@media (max-width:768px){
+
+.hero-section{
+height:75vh;
+}
+
+.hero-title{
+font-size:2rem;
+}
+
+.counter-number{
+font-size:2.2rem;
+}
+
+.video-carousel video{
+max-width:100%;
+}
+
+}
+
+@media (max-width:480px){
+
+.hero-title{
+font-size:1.7rem;
+}
+
+.hero-subtitle{
+font-size:1rem;
+}
+
+.cta-title{
+font-size:1.5rem;
+}
+
+}
+/* HERO CONTENT CENTER */
+.hero-content{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+/* EXPLORE BUTTON CENTER */
+.hero-btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 32px;
+background:#fff;
+color:#000;
+border:none;
+border-radius:30px;
+font-weight:600;
+cursor:pointer;
+transition:all 0.3s ease;
+}
+
+.hero-btn:hover{
+background:#000;
+color:#fff;
+transform:translateY(-3px);
+}
