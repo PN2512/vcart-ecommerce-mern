@@ -323,3 +323,57 @@
     width: 60px;
   }
 }
+
+
+/* =========================
+   AUTH TABS & BACK LINK
+========================= */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  margin-bottom: 18px;
+}
+
+.auth-tab-btn {
+  border: none;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-tab-btn.is-active {
+  background: #111827;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.2);
+}
+
+.back-store-link {
+  margin-top: 14px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.back-store-link:hover {
+  color: #111827;
+}
+
+@media (max-width: 480px) {
+  .signup-card {
+    padding: 28px 20px;
+    margin: 0 12px;
+  }
+}

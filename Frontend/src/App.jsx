@@ -36,7 +36,7 @@ const App = () => {
   const location = useLocation();
 
   // Pages where storefront navbar/footer/AI should be hidden
-  const hideNavPaths = ["/login", "/registeration", "/admin"];
+  const hideNavPaths = ["/login", "/registeration", "/signup", "/admin"];
   const isAdminPage = location.pathname.toLowerCase().startsWith("/admin");
   const showNavbar = !hideNavPaths.includes(location.pathname) && !isAdminPage;
   const showFooter = !hideNavPaths.includes(location.pathname) && !isAdminPage;
@@ -90,6 +90,17 @@ const App = () => {
 
         <Route
           path="/registeration"
+          element={
+            userdata ? (
+              <Navigate to={location.state?.from?.pathname || "/"} replace />
+            ) : (
+              <Registration />
+            )
+          }
+        />
+
+        <Route
+          path="/signup"
           element={
             userdata ? (
               <Navigate to={location.state?.from?.pathname || "/"} replace />
