@@ -90,6 +90,10 @@ navigate("/")
   };
 
   const googleSignup = async () => {
+    if (!auth || !provider) {
+      toast.info("Google Sign-In is not configured yet. Please register with email & password.");
+      return;
+    }
     try {
       const response = await signInWithPopup(auth, provider);
       let user = response.user;

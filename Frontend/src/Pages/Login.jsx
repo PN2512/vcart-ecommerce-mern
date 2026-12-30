@@ -78,6 +78,10 @@ const Login = () => {
   };
 
   const googleLogin = async () => {
+    if (!auth || !provider) {
+      toast.info("Google Sign-In is not configured yet. Please sign in with email & password.");
+      return;
+    }
     try {
       const response = await signInWithPopup(auth, provider);
       let user = response.user;
