@@ -680,3 +680,42 @@ nav {
 .vc-burger-btn.is-open .vc-burger-line:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
 }
+
+@media (max-width: 991.98px) {
+  .vc-nav-collapse.is-open {
+    margin-top: 0.75rem;
+    padding: 0.9rem;
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    background: color-mix(in srgb, currentColor 6%, transparent);
+  }
+
+  .vc-mobile-nav-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem !important;
+    text-align: center !important;
+  }
+
+  .vc-nav-item-link {
+    padding: 0.5rem 0.75rem !important;
+    border-radius: 10px;
+    font-weight: 600;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    transition: background-color 0.2s ease;
+  }
+
+  .vc-nav-item-link:hover {
+    background: color-mix(in srgb, currentColor 15%, transparent);
+  }
+
+  .vc-nav-right-group .vc-nav-search {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .vc-nav-action-icons {
+    padding-top: 0.65rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  }
+}
