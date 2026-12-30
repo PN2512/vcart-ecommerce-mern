@@ -5,6 +5,7 @@ import {
   FaBox,
   FaCheckCircle,
   FaClipboardCheck,
+  FaForward,
   FaMapMarkerAlt,
   FaSearch,
   FaShippingFast,
@@ -16,39 +17,44 @@ import { ShopDataContext } from "../context/ShopContext";
 import "./TrackOrder.css";
 
 const STEPS = [
-  { key: "Order Placed", label: "Order Placed", icon: <FaClipboardCheck /> },
-  { key: "Processing", label: "Processing", icon: <FaBox /> },
-  { key: "Packed", label: "Packed", icon: <FaBox /> },
-  { key: "Shipped", label: "Shipped", icon: <FaShippingFast /> },
-  { key: "Out for Delivery", label: "Out for Delivery", icon: <FaTruck /> },
-  { key: "Delivered", label: "Delivered", icon: <FaCheckCircle /> },
+  { key: "Order Placed", label: "Order Placed", hub: "Order confirmed at VCart Store", icon: <FaClipboardCheck /> },
+  { key: "Processing", label: "Processing", hub: "Quality check & invoice ready", icon: <FaBox /> },
+  { key: "Packed", label: "Packed", hub: "Sealed at Mumbai Fulfillment Hub", icon: <FaBox /> },
+  { key: "Shipped", label: "Shipped", hub: "In transit via VCart Express", icon: <FaShippingFast /> },
+  { key: "Out for Delivery", label: "Out for Delivery", hub: "Courier partner near your area", icon: <FaTruck /> },
+  { key: "Delivered", label: "Delivered", hub: "Handed over to recipient", icon: <FaCheckCircle /> },
 ];
 
 const TrackOrder = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { serverUrl } = useContext(AuthContext);
-  const { localOrders, currency } = useContext(ShopDataContext);
+  const { localOrders, updateLocalOrderStatus, currency } = useContext(ShopDataContext);
 
   const [remoteOrder, setRemoteOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [lookupId, setLookupId] = useState("");
+  const [autoSimulate, setAutoSimulate] = useState(false);
 
-  const localMatch = localOrders.find((o) => o._id === id);
+  const decodedId = decodeURIComponent(id || "");
+  const localMatch = localOrders.find((o) => o._id === decodedId);
 
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
+    setRemoteOrder(null);
+
     const fetchOrder = async () => {
       if (localMatch) {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
         return;
       }
-      if (!serverUrl) {
-        setLoading(false);
+      if (!serverUrl || !decodedId) {
+        if (!cancelled) setLoading(false);
         return;
       }
       try {
-        const res = await axios.get(`${serverUrl}/api/order/track/${id}`, {
+        const res = await axios.get(`${serverUrl}/api/order/track/${encodeURIComponent(decodedId)}`, {
           withCredentials: true,
           timeout: 4000,
         });
@@ -68,9 +74,34 @@ const TrackOrder = () => {
       cancelled = true;
       clearInterval(interval);
     };
-  }, [id, serverUrl, localMatch]);
+  }, [decodedId, serverUrl, localMatch]);
 
   const order = localMatch || remoteOrder;
+
+  const currentStepIdx = order
+    ? Math.max(
+        0,
+        STEPS.findIndex((s) => s.key.toLowerCase() === (order.status || "Order Placed").toLowerCase())
+      )
+    : 0;
+
+  // Optional auto-progression for local/demo orders
+  useEffect(() => {
+    if (!autoSimulate || !localMatch) return;
+    if (currentStepIdx >= STEPS.length - 1) {
+      setAutoSimulate(false);
+      return;
+    }
+    const timer = setTimeout(() => {
+      updateLocalOrderStatus(localMatch._id, STEPS[currentStepIdx + 1].key);
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [autoSimulate, localMatch, currentStepIdx, updateLocalOrderStatus]);
+
+  const handleAdvanceStep = () => {
+    if (!localMatch || currentStepIdx >= STEPS.length - 1) return;
+    updateLocalOrderStatus(localMatch._id, STEPS[currentStepIdx + 1].key);
+  };
 
   const handleLookup = (e) => {
     e.preventDefault();
@@ -84,51 +115,73 @@ const TrackOrder = () => {
     return (
       <div className="container py-5 text-center">
         <div className="spinner-border text-danger mb-2" role="status" />
-        <p>Loading live order tracking...</p>
+        <p className="vc-track-muted">Loading live order tracking...</p>
       </div>
     );
   }
 
   if (!order) {
     return (
-      <div className="container py-5 text-center">
-        <h3 className="fw-bold mb-2">Order Not Found</h3>
-        <p style={{ opacity: 0.75 }}>
-          We couldn&apos;t find an order with ID <strong>{id}</strong>.
-        </p>
-        <form onSubmit={handleLookup} className="d-flex justify-content-center gap-2 my-3">
-          <input
-            type="text"
-            className="form-control"
-            style={{ maxWidth: "280px" }}
-            placeholder="Enter Order ID (e.g. ORD-...)"
-            value={lookupId}
-            onChange={(e) => setLookupId(e.target.value)}
-          />
-          <button type="submit" className="btn btn-dark">
-            Track
-          </button>
-        </form>
-        <Link to="/order" className="btn btn-outline-danger mt-2">
-          Back to My Orders
-        </Link>
+      <div className="vc-track-page container py-5 text-center">
+        <div className="vc-track-card mx-auto" style={{ maxWidth: "560px" }}>
+          <h3 className="fw-bold mb-2">Order Not Found</h3>
+          <p className="vc-track-muted mb-3">
+            We couldn&apos;t find an order with ID <strong>{decodedId}</strong>.
+          </p>
+          <form onSubmit={handleLookup} className="d-flex justify-content-center gap-2 my-3">
+            <input
+              type="text"
+              className="form-control vc-track-input"
+              style={{ maxWidth: "280px" }}
+              placeholder="Enter Order ID (e.g. ORD-...)"
+              value={lookupId}
+              onChange={(e) => setLookupId(e.target.value)}
+            />
+            <button type="submit" className="btn btn-dark">
+              Track
+            </button>
+          </form>
+
+          {localOrders.length > 0 && (
+            <div className="mt-3 text-start">
+              <small className="vc-track-muted d-block mb-2">Your recent orders on this device:</small>
+              <div className="d-flex flex-wrap gap-2">
+                {localOrders.slice(0, 4).map((lo) => (
+                  <button
+                    key={lo._id}
+                    type="button"
+                    className="btn btn-sm btn-outline-danger"
+                    onClick={() => navigate(`/track/${encodeURIComponent(lo._id)}`)}
+                  >
+                    {lo._id}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <Link to="/order" className="btn btn-outline-secondary mt-4">
+            Back to My Orders
+          </Link>
+        </div>
       </div>
     );
   }
 
-  const currentStepIdx = Math.max(
-    0,
-    STEPS.findIndex((s) => s.key.toLowerCase() === (order.status || "Order Placed").toLowerCase())
-  );
-
   const addr = order.address || {};
 
   return (
-    <div className="container py-4">
+    <div className="vc-track-page container py-4">
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
+          <div className="d-flex align-items-center gap-2 mb-1">
+            <span className="vc-live-dot" />
+            <small className="fw-bold text-success" style={{ letterSpacing: "0.06em" }}>
+              LIVE TRACKING ACTIVE
+            </small>
+          </div>
           <h2 className="fw-bold m-0">Live Order Tracking</h2>
-          <p className="m-0" style={{ opacity: 0.75, fontSize: "0.9rem" }}>
+          <p className="m-0 vc-track-muted" style={{ fontSize: "0.9rem" }}>
             Order ID: <strong>{order._id}</strong> &bull; Placed{" "}
             {new Date(order.date || order.createdAt || Date.now()).toLocaleString()}
           </p>
@@ -137,7 +190,7 @@ const TrackOrder = () => {
         <form onSubmit={handleLookup} className="d-flex gap-2">
           <input
             type="text"
-            className="form-control form-control-sm"
+            className="form-control form-control-sm vc-track-input"
             placeholder="Track another Order ID..."
             value={lookupId}
             onChange={(e) => setLookupId(e.target.value)}
@@ -149,25 +202,39 @@ const TrackOrder = () => {
       </div>
 
       {/* 6-Stage Tracking Stepper */}
-      <div
-        className="p-4 rounded-4 mb-4"
-        style={{
-          border: "1px solid rgba(128,128,128,0.22)",
-          background: "var(--card-bg-color)",
-          color: "var(--text-color)",
-        }}
-      >
+      <div className="vc-track-card mb-4">
         <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-          <span className="fw-bold">Current Status:</span>
-          <span className="badge bg-danger px-3 py-2" style={{ fontSize: "0.85rem" }}>
-            {order.status || "Order Placed"}
-          </span>
+          <div>
+            <span className="fw-bold me-2">Current Status:</span>
+            <span className="badge bg-danger px-3 py-2" style={{ fontSize: "0.85rem" }}>
+              {order.status || "Order Placed"}
+            </span>
+          </div>
+
+          {localMatch && currentStepIdx < STEPS.length - 1 && (
+            <div className="d-flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1"
+                onClick={handleAdvanceStep}
+              >
+                <FaForward size={11} /> Next Stage
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${autoSimulate ? "btn-success" : "btn-outline-secondary"}`}
+                onClick={() => setAutoSimulate((prev) => !prev)}
+              >
+                {autoSimulate ? "Auto-Tracking On..." : "Simulate Live Updates"}
+              </button>
+            </div>
+          )}
         </div>
 
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
             gap: "0.75rem",
           }}
         >
@@ -177,35 +244,26 @@ const TrackOrder = () => {
             return (
               <div
                 key={step.key}
-                className="p-3 rounded-3 text-center"
-                style={{
-                  border: current
-                    ? "2px solid #e63946"
-                    : done
-                      ? "1px solid rgba(22, 163, 74, 0.45)"
-                      : "1px solid rgba(128,128,128,0.2)",
-                  background: current
-                    ? "rgba(230, 57, 70, 0.08)"
-                    : done
-                      ? "rgba(22, 163, 74, 0.08)"
-                      : "transparent",
-                  opacity: done ? 1 : 0.5,
-                }}
+                className={`vc-track-step ${current ? "is-current" : done ? "is-done" : ""}`}
+                style={{ opacity: done ? 1 : 0.55 }}
               >
                 <div
-                  className="mx-auto mb-2 d-grid place-items-center rounded-circle"
+                  className="mx-auto mb-2 rounded-circle"
                   style={{
                     width: "36px",
                     height: "36px",
                     display: "grid",
                     placeItems: "center",
-                    background: done ? (current ? "#e63946" : "#16a34a") : "rgba(128,128,128,0.2)",
+                    background: done ? (current ? "#e63946" : "#16a34a") : "rgba(128,128,128,0.22)",
                     color: done ? "#fff" : "inherit",
                   }}
                 >
                   {step.icon}
                 </div>
-                <div style={{ fontSize: "0.8rem", fontWeight: 700 }}>{step.label}</div>
+                <div style={{ fontSize: "0.82rem", fontWeight: 700 }}>{step.label}</div>
+                <div className="vc-track-muted mt-1" style={{ fontSize: "0.72rem" }}>
+                  {step.hub}
+                </div>
               </div>
             );
           })}
@@ -214,24 +272,13 @@ const TrackOrder = () => {
 
       <div className="row g-4">
         <div className="col-12 col-lg-7">
-          <div
-            className="p-4 rounded-4 h-100"
-            style={{
-              border: "1px solid rgba(128,128,128,0.22)",
-              background: "var(--card-bg-color)",
-              color: "var(--text-color)",
-            }}
-          >
+          <div className="vc-track-card h-100">
             <h4 className="fw-bold mb-3">Ordered Items ({order.items?.length || 0})</h4>
             <div className="d-flex flex-column gap-3">
               {(order.items || []).map((item, idx) => (
-                <div
-                  key={`${item._id}-${idx}`}
-                  className="d-flex align-items-center gap-3 p-2 rounded-3"
-                  style={{ border: "1px solid rgba(128,128,128,0.18)" }}
-                >
+                <div key={`${item._id}-${idx}`} className="vc-track-item">
                   <img
-                    src={item.image?.[0]}
+                    src={Array.isArray(item.image) ? item.image[0] : item.image}
                     alt={item.name}
                     style={{
                       width: "70px",
@@ -242,7 +289,7 @@ const TrackOrder = () => {
                   />
                   <div className="flex-grow-1">
                     <h6 className="fw-bold mb-1">{item.name}</h6>
-                    <small className="text-muted d-block">
+                    <small className="vc-track-muted d-block">
                       Size: {item.size || "M"} &bull; Qty: {item.quantity}
                     </small>
                   </div>
@@ -257,22 +304,21 @@ const TrackOrder = () => {
         </div>
 
         <div className="col-12 col-lg-5">
-          <div
-            className="p-4 rounded-4 h-100"
-            style={{
-              border: "1px solid rgba(128,128,128,0.22)",
-              background: "var(--card-bg-color)",
-              color: "var(--text-color)",
-            }}
-          >
+          <div className="vc-track-card h-100">
             <h4 className="fw-bold mb-3">Order &amp; Delivery Details</h4>
             <div className="d-grid gap-2 mb-3" style={{ fontSize: "0.9rem" }}>
               <div className="d-flex justify-content-between">
-                <span className="text-muted">Payment Method</span>
+                <span className="vc-track-muted">Payment Method</span>
                 <strong>{order.paymentMethod || "COD"}</strong>
               </div>
+              {addr.deliverySpeed && (
+                <div className="d-flex justify-content-between">
+                  <span className="vc-track-muted">Delivery Speed</span>
+                  <strong>{addr.deliverySpeed}</strong>
+                </div>
+              )}
               <div className="d-flex justify-content-between">
-                <span className="text-muted">Total Paid</span>
+                <span className="vc-track-muted">Total Paid</span>
                 <strong style={{ color: "#e63946" }}>
                   {currency}
                   {order.amount}
@@ -291,12 +337,12 @@ const TrackOrder = () => {
               </strong>
             </p>
             {addr.email && (
-              <p className="mb-1 text-muted" style={{ fontSize: "0.86rem" }}>
+              <p className="mb-1 vc-track-muted" style={{ fontSize: "0.86rem" }}>
                 {addr.email}
               </p>
             )}
             {addr.phone && (
-              <p className="mb-3 text-muted" style={{ fontSize: "0.86rem" }}>
+              <p className="mb-3 vc-track-muted" style={{ fontSize: "0.86rem" }}>
                 Phone: {addr.phone}
               </p>
             )}
@@ -304,7 +350,7 @@ const TrackOrder = () => {
             <h6 className="fw-bold d-flex align-items-center gap-2 mb-1">
               <FaMapMarkerAlt color="#e63946" /> Shipping Address
             </h6>
-            <p className="text-muted mb-0" style={{ fontSize: "0.88rem" }}>
+            <p className="vc-track-muted mb-0" style={{ fontSize: "0.88rem" }}>
               {[addr.street, addr.city, addr.state, addr.pincode, addr.country]
                 .filter(Boolean)
                 .join(", ") || "Standard Delivery Address"}

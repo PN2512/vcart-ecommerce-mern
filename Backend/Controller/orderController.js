@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Order from "../model/orderModel.js";
 import productModel from "../model/productModel.js";
 import User from "../model/usermodel.js";
@@ -114,6 +115,12 @@ export const userorder = async (req, res) => {
 export const trackOrder = async (req, res) => {
   try {
     const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found",
+      });
+    }
     const order = await Order.findById(id);
 
     if (!order) {
