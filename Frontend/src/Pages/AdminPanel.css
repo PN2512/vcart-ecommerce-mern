@@ -1,0 +1,102 @@
+.vc-admin-shell {
+  min-height: 100vh;
+  background: var(--bg-color, #ffffff);
+  color: var(--text-color, #111827);
+}
+
+.vc-admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--text-color, #111827) 14%, transparent);
+  background: color-mix(in srgb, var(--bg-color, #ffffff) 92%, var(--text-color, #111827) 8%);
+  backdrop-filter: blur(12px);
+}
+
+.vc-admin-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+}
+
+.vc-admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.vc-admin-badge {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: rgba(230, 57, 70, 0.14);
+  color: #e63946;
+}
+
+.vc-admin-card {
+  padding: 1.35rem;
+  border-radius: 16px;
+  border: 1.5px solid color-mix(in srgb, var(--text-color, #111827) 16%, transparent);
+  background: color-mix(in srgb, var(--bg-color, #ffffff) 95%, var(--text-color, #111827) 5%);
+  color: var(--text-color, #111827);
+}
+
+.vc-admin-input,
+.vc-admin-select {
+  border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--text-color, #111827) 22%, transparent);
+  background-color: var(--bg-color, #ffffff);
+  color: var(--text-color, #111827);
+}
+
+.vc-admin-input:focus,
+.vc-admin-select:focus {
+  border-color: #e63946;
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+  background-color: var(--bg-color, #ffffff);
+  color: var(--text-color, #111827);
+}
+
+.vc-admin-login-wrap {
+  min-height: calc(100vh - 70px);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+}
+
+.vc-admin-login-card {
+  width: min(440px, 100%);
+  padding: 2rem;
+  border-radius: 20px;
+  border: 1.5px solid color-mix(in srgb, var(--text-color, #111827) 18%, transparent);
+  background: color-mix(in srgb, var(--bg-color, #ffffff) 94%, var(--text-color, #111827) 6%);
+  box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.35);
+}
+
+.vc-admin-lock {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(230, 57, 70, 0.14);
+  color: #e63946;
+  margin-bottom: 1rem;
+}
+
+.vc-admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.vc-admin-muted {
+  opacity: 0.72;
+}

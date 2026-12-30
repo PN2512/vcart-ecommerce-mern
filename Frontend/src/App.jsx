@@ -35,10 +35,11 @@ const App = () => {
   const { bgColor, textColor } = useContext(ThemeContext);
   const location = useLocation();
 
-  // Pages where navbar should be hidden
-  const hideNavPaths = ["/login", "/registeration"];
-  const showNavbar = !hideNavPaths.includes(location.pathname);
-const showFooter = !hideNavPaths.includes(location.pathname);
+  // Pages where storefront navbar/footer/AI should be hidden
+  const hideNavPaths = ["/login", "/registeration", "/admin"];
+  const isAdminPage = location.pathname.toLowerCase().startsWith("/admin");
+  const showNavbar = !hideNavPaths.includes(location.pathname) && !isAdminPage;
+  const showFooter = !hideNavPaths.includes(location.pathname) && !isAdminPage;
   return (
     <>
     <ScrollToTop/>
@@ -112,11 +113,11 @@ const showFooter = !hideNavPaths.includes(location.pathname);
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
-      <Ai/>
+      {!isAdminPage && <Ai />}
       <QuickViewModal />
       <CartDrawer />
-      {/* Show footer only if not login/register */}
-{showFooter && <Footer />}
+      {/* Show footer only if not login/register/admin */}
+      {showFooter && <Footer />}
     </div>
     </>
     

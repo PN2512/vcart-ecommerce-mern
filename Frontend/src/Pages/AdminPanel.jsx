@@ -2,18 +2,25 @@ import React, { useContext, useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import {
+  FaArrowLeft,
   FaBoxOpen,
   FaCheckCircle,
   FaEye,
+  FaLock,
   FaMoneyBillWave,
+  FaPlus,
   FaShippingFast,
+  FaSignOutAlt,
   FaSyncAlt,
+  FaTrash,
   FaUsers,
 } from "react-icons/fa";
 import { ShopDataContext } from "../context/ShopContext";
 import { AuthContext } from "../context/authContext";
 import { UserDataContext } from "../context/userContext";
+import { ThemeContext } from "../context/themeContext";
 import { toast } from "react-toastify";
+import "./AdminPanel.css";
 
 const ORDER_STATUSES = [
   "Order Placed",
@@ -25,42 +32,127 @@ const ORDER_STATUSES = [
 ];
 
 const AdminPanel = () => {
-  const { localOrders, updateLocalOrderStatus, currency } = useContext(ShopDataContext);
+  const { localOrders, updateLocalOrderStatus, currency, products, getProducts } =
+    useContext(ShopDataContext);
   const { serverUrl } = useContext(AuthContext);
   const { userdata } = useContext(UserDataContext);
+  const { bgColor, setBgColor, setNavColor } = useContext(ThemeContext);
   const navigate = useNavigate();
 
+  // Admin auth state
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminEmail, setAdminEmail] = useState("");
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [loggingIn, setLoggingIn] = useState(false);
+
+  // Dashboard state
   const [remoteOrders, setRemoteOrders] = useState([]);
-  const [activeTab, setActiveTab] = useState("orders"); // orders | users
+  const [activeTab, setActiveTab] = useState("orders"); // orders | products | users
   const [statusFilter, setStatusFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
 
+  // Add product state
+  const [prodName, setProdName] = useState("");
+  const [prodDesc, setProdDesc] = useState("");
+  const [prodPrice, setProdPrice] = useState("");
+  const [prodCategory, setProdCategory] = useState("Men");
+  const [prodSubCategory, setProdSubCategory] = useState("Topwear");
+  const [prodStock, setProdStock] = useState("10");
+  const [prodSizes, setProdSizes] = useState(["S", "M", "L", "XL"]);
+  const [prodBestseller, setProdBestseller] = useState(false);
+  const [prodImage, setProdImage] = useState(null);
+  const [addingProduct, setAddingProduct] = useState(false);
+
+  const checkAdminSession = async () => {
+    if (!serverUrl) {
+      setCheckingAuth(false);
+      return;
+    }
+    try {
+      const res = await axios.get(`${serverUrl}/api/user/getadmin`, {
+        withCredentials: true,
+        timeout: 5000,
+      });
+      if (res.data?.email) {
+        setIsAdmin(true);
+        setAdminEmail(res.data.email);
+      } else {
+        setIsAdmin(false);
+      }
+    } catch {
+      setIsAdmin(false);
+    } finally {
+      setCheckingAuth(false);
+    }
+  };
+
+  useEffect(() => {
+    checkAdminSession();
+  }, [serverUrl]);
+
   const fetchBackendOrders = async () => {
-    if (!serverUrl) return;
+    if (!serverUrl || !isAdmin) return;
     setRefreshing(true);
     try {
       const res = await axios.post(
         `${serverUrl}/api/order/list`,
         {},
-        { withCredentials: true, timeout: 4000 }
+        { withCredentials: true, timeout: 5000 }
       );
       if (res.data?.success && Array.isArray(res.data.orders)) {
         setRemoteOrders(res.data.orders);
       }
     } catch {
-      // keep local orders when backend is offline or admin auth isn't active
+      // keep local orders if request fails
     } finally {
       setRefreshing(false);
     }
   };
 
   useEffect(() => {
+    if (!isAdmin) return;
     fetchBackendOrders();
-    const timer = setInterval(fetchBackendOrders, 10000);
+    const timer = setInterval(fetchBackendOrders, 15000);
     return () => clearInterval(timer);
-  }, [serverUrl]);
+  }, [serverUrl, isAdmin]);
+
+  const handleAdminLogin = async (e) => {
+    e.preventDefault();
+    setLoggingIn(true);
+    try {
+      const res = await axios.post(
+        `${serverUrl}/api/auth/adminlogin`,
+        { email: loginEmail, password: loginPassword },
+        { withCredentials: true }
+      );
+      if (res.data?.success) {
+        toast.success("Signed in to VCart Admin");
+        setIsAdmin(true);
+        setAdminEmail(loginEmail);
+        setLoginPassword("");
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Invalid admin credentials");
+    } finally {
+      setLoggingIn(false);
+    }
+  };
+
+  const handleAdminLogout = async () => {
+    try {
+      await axios.post(`${serverUrl}/api/auth/adminLogout`, {}, { withCredentials: true });
+    } catch {
+      // ignore
+    }
+    setIsAdmin(false);
+    setAdminEmail("");
+    setRemoteOrders([]);
+    toast.info("Signed out of Admin");
+  };
 
   const allOrders = useMemo(() => {
     const map = new Map();
@@ -141,13 +233,13 @@ const AdminPanel = () => {
     }
 
     try {
-      const res = await axios.post(
+      const res = await axios.put(
         `${serverUrl}/api/order/status`,
         { orderId: order._id, status: nextStatus },
         { withCredentials: true }
       );
       if (res.data?.success) {
-        toast.success(`Order ${order._id} updated to ${nextStatus}`);
+        toast.success(`Order updated to ${nextStatus}`);
         fetchBackendOrders();
       }
     } catch {
@@ -155,276 +247,564 @@ const AdminPanel = () => {
     }
   };
 
+  const toggleSize = (sz) => {
+    setProdSizes((prev) =>
+      prev.includes(sz) ? prev.filter((s) => s !== sz) : [...prev, sz]
+    );
+  };
+
+  const handleAddProduct = async (e) => {
+    e.preventDefault();
+    if (!prodImage) {
+      toast.warning("Please select a product image");
+      return;
+    }
+    setAddingProduct(true);
+    try {
+      const fd = new FormData();
+      fd.append("name", prodName);
+      fd.append("description", prodDesc);
+      fd.append("price", prodPrice);
+      fd.append("category", prodCategory);
+      fd.append("subCategory", prodSubCategory);
+      fd.append("stock", prodStock);
+      fd.append("sizes", JSON.stringify(prodSizes));
+      fd.append("bestseller", String(prodBestseller));
+      fd.append("image1", prodImage);
+
+      const res = await axios.post(`${serverUrl}/api/product/add`, fd, {
+        withCredentials: true,
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      if (res.status === 201 || res.data?._id) {
+        toast.success("Product added!");
+        setProdName("");
+        setProdDesc("");
+        setProdPrice("");
+        setProdImage(null);
+        getProducts();
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Failed to add product");
+    } finally {
+      setAddingProduct(false);
+    }
+  };
+
+  const handleDeleteProduct = async (id) => {
+    try {
+      await axios.delete(`${serverUrl}/api/product/deleteP/${id}`, {
+        withCredentials: true,
+      });
+      toast.success("Product deleted");
+      getProducts();
+    } catch {
+      toast.error("Failed to delete product");
+    }
+  };
+
+  const toggleTheme = () => {
+    if (bgColor === "#ffffff") {
+      setBgColor("#0f2027");
+      setNavColor("#0f2027");
+    } else {
+      setBgColor("#ffffff");
+      setNavColor("#ffffff");
+    }
+  };
+
   return (
-    <div className="container py-4">
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <div>
-          <span
-            style={{
-              fontSize: "0.75rem",
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: "0.08em",
-              color: "#e63946",
-            }}
-          >
-            Live Store Management
-          </span>
-          <h2 className="fw-bold m-0">Admin Dashboard</h2>
-        </div>
-
-        <button
-          type="button"
-          className="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2"
-          onClick={fetchBackendOrders}
-          disabled={refreshing}
-        >
-          <FaSyncAlt className={refreshing ? "fa-spin" : ""} /> Refresh Live Data
-        </button>
-      </div>
-
-      {/* KPI Summary Cards */}
-      <div className="row g-3 mb-4">
-        <div className="col-6 col-lg-3">
-          <div
-            className="p-3 rounded-4"
-            style={{ border: "1px solid rgba(128,128,128,0.22)", background: "var(--card-bg-color)", color: "var(--text-color)" }}
-          >
-            <div className="d-flex align-items-center gap-2 text-muted mb-1" style={{ fontSize: "0.82rem" }}>
-              <FaBoxOpen color="#e63946" /> Total Orders
-            </div>
-            <h3 className="fw-bold m-0">{allOrders.length}</h3>
+    <div className="vc-admin-shell">
+      {/* Standalone Admin Header */}
+      <header className="vc-admin-header">
+        <div className="container vc-admin-header-inner">
+          <div className="vc-admin-brand">
+            <span>VCart</span>
+            <span className="vc-admin-badge">ADMIN PORTAL</span>
+            {isAdmin && adminEmail && (
+              <small className="vc-admin-muted d-none d-sm-inline" style={{ fontSize: "0.78rem" }}>
+                {adminEmail}
+              </small>
+            )}
           </div>
-        </div>
-        <div className="col-6 col-lg-3">
-          <div
-            className="p-3 rounded-4"
-            style={{ border: "1px solid rgba(128,128,128,0.22)", background: "var(--card-bg-color)", color: "var(--text-color)" }}
-          >
-            <div className="d-flex align-items-center gap-2 text-muted mb-1" style={{ fontSize: "0.82rem" }}>
-              <FaMoneyBillWave color="#16a34a" /> Total Revenue
-            </div>
-            <h3 className="fw-bold m-0">
-              {currency}
-              {totalRevenue}
-            </h3>
-          </div>
-        </div>
-        <div className="col-6 col-lg-3">
-          <div
-            className="p-3 rounded-4"
-            style={{ border: "1px solid rgba(128,128,128,0.22)", background: "var(--card-bg-color)", color: "var(--text-color)" }}
-          >
-            <div className="d-flex align-items-center gap-2 text-muted mb-1" style={{ fontSize: "0.82rem" }}>
-              <FaCheckCircle color="#0284c7" /> Delivered
-            </div>
-            <h3 className="fw-bold m-0">{deliveredCount}</h3>
-          </div>
-        </div>
-        <div className="col-6 col-lg-3">
-          <div
-            className="p-3 rounded-4"
-            style={{ border: "1px solid rgba(128,128,128,0.22)", background: "var(--card-bg-color)", color: "var(--text-color)" }}
-          >
-            <div className="d-flex align-items-center gap-2 text-muted mb-1" style={{ fontSize: "0.82rem" }}>
-              <FaUsers color="#9333ea" /> Customers
-            </div>
-            <h3 className="fw-bold m-0">{usersList.length}</h3>
-          </div>
-        </div>
-      </div>
 
-      {/* Tabs */}
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
-        <div className="d-flex gap-2">
-          <button
-            type="button"
-            className={`btn btn-sm px-3 fw-semibold ${activeTab === "orders" ? "btn-dark" : "btn-outline-secondary"}`}
-            onClick={() => setActiveTab("orders")}
-          >
-            Live Order History ({allOrders.length})
-          </button>
-          <button
-            type="button"
-            className={`btn btn-sm px-3 fw-semibold ${activeTab === "users" ? "btn-dark" : "btn-outline-secondary"}`}
-            onClick={() => setActiveTab("users")}
-          >
-            User &amp; Customer Details ({usersList.length})
-          </button>
-        </div>
-
-        {activeTab === "orders" && (
-          <div className="d-flex flex-wrap gap-2">
-            <input
-              type="search"
-              className="form-control form-control-sm"
-              style={{ width: "220px" }}
-              placeholder="Search Order ID, name, city..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            <select
-              className="form-select form-select-sm"
-              style={{ width: "170px" }}
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
+          <div className="d-flex flex-wrap align-items-center gap-2">
+            <button
+              type="button"
+              className="btn btn-sm btn-outline-secondary"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
             >
-              <option value="All">All Statuses</option>
-              {ORDER_STATUSES.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
+              {bgColor === "#ffffff" ? "🌙 Dark" : "☀️ Light"}
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1"
+              onClick={() => navigate("/")}
+            >
+              <FaArrowLeft size={12} /> Back to Store
+            </button>
+            {isAdmin && (
+              <>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1"
+                  onClick={() => {
+                    fetchBackendOrders();
+                    getProducts();
+                  }}
+                >
+                  <FaSyncAlt className={refreshing ? "fa-spin" : ""} size={12} /> Refresh
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-danger d-inline-flex align-items-center gap-1"
+                  onClick={handleAdminLogout}
+                >
+                  <FaSignOutAlt size={12} /> Logout
+                </button>
+              </>
+            )}
           </div>
-        )}
-      </div>
+        </div>
+      </header>
 
-      {/* Orders Table */}
-      {activeTab === "orders" && (
-        <div
-          className="p-3 rounded-4 table-responsive"
-          style={{
-            border: "1px solid rgba(128,128,128,0.22)",
-            background: "var(--card-bg-color)",
-            color: "var(--text-color)",
-          }}
-        >
-          {filteredOrders.length === 0 ? (
-            <div className="text-center py-5 text-muted">
-              No orders found. Place an order on checkout to see it live here!
+      {/* Auth Loading */}
+      {checkingAuth ? (
+        <div className="vc-admin-login-wrap">
+          <div className="vc-admin-login-card text-center">
+            <div className="spinner-border text-danger mb-3" role="status" />
+            <p className="m-0 vc-admin-muted">Checking admin session...</p>
+          </div>
+        </div>
+      ) : !isAdmin ? (
+        /* Dedicated Admin Login Gate */
+        <div className="vc-admin-login-wrap">
+          <div className="vc-admin-login-card">
+            <div className="vc-admin-lock">
+              <FaLock size={20} />
             </div>
-          ) : (
-            <table className="table align-middle mb-0">
-              <thead>
-                <tr>
-                  <th>Order ID</th>
-                  <th>Customer</th>
-                  <th>Items</th>
-                  <th>Total</th>
-                  <th>Payment</th>
-                  <th>Live Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredOrders.map((order) => {
-                  const addr = order.address || {};
-                  return (
-                    <tr key={order._id}>
-                      <td>
-                        <strong>{order._id}</strong>
-                        <div className="text-muted" style={{ fontSize: "0.76rem" }}>
-                          {new Date(order.date || order.createdAt || Date.now()).toLocaleDateString()}
-                        </div>
-                      </td>
-                      <td>
-                        <strong>
-                          {addr.firstName || "Guest"} {addr.lastName || "Customer"}
-                        </strong>
-                        <div className="text-muted" style={{ fontSize: "0.78rem" }}>
-                          {addr.city || "—"}, {addr.phone || "—"}
-                        </div>
-                      </td>
-                      <td>{order.items?.length || 0} item(s)</td>
-                      <td>
-                        <strong style={{ color: "#e63946" }}>
-                          {currency}
-                          {order.amount}
-                        </strong>
-                      </td>
-                      <td>
-                        <span style={{ fontSize: "0.82rem" }}>{order.paymentMethod || "COD"}</span>
-                      </td>
-                      <td>
+            <h3 className="fw-bold mb-1">VCart Admin Sign In</h3>
+            <p className="vc-admin-muted mb-4" style={{ fontSize: "0.88rem" }}>
+              Sign in with your store administrator credentials to manage orders, products, and customers.
+            </p>
+
+            <form onSubmit={handleAdminLogin} className="d-flex flex-column gap-3">
+              <div>
+                <label className="form-label fw-semibold" style={{ fontSize: "0.82rem" }}>
+                  Admin Email
+                </label>
+                <input
+                  type="email"
+                  className="form-control vc-admin-input"
+                  placeholder="admin@vcart.com"
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                  required
+                />
+              </div>
+              <div>
+                <label className="form-label fw-semibold" style={{ fontSize: "0.82rem" }}>
+                  Admin Password
+                </label>
+                <input
+                  type="password"
+                  className="form-control vc-admin-input"
+                  placeholder="Enter admin password"
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  required
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loggingIn}
+                className="btn btn-danger fw-bold py-2 mt-1"
+                style={{ borderRadius: "10px" }}
+              >
+                {loggingIn ? "Signing in..." : "Sign In to Admin"}
+              </button>
+            </form>
+          </div>
+        </div>
+      ) : (
+        /* Authenticated Admin Dashboard */
+        <main className="container py-4">
+          {/* KPI Summary Cards */}
+          <div className="row g-3 mb-4">
+            <div className="col-6 col-lg-3">
+              <div className="vc-admin-card h-100">
+                <div className="d-flex align-items-center justify-content-between mb-1">
+                  <small className="vc-admin-muted">Total Orders</small>
+                  <FaBoxOpen color="#e63946" />
+                </div>
+                <h3 className="fw-bold m-0">{allOrders.length}</h3>
+              </div>
+            </div>
+            <div className="col-6 col-lg-3">
+              <div className="vc-admin-card h-100">
+                <div className="d-flex align-items-center justify-content-between mb-1">
+                  <small className="vc-admin-muted">Total Revenue</small>
+                  <FaMoneyBillWave color="#16a34a" />
+                </div>
+                <h3 className="fw-bold m-0">
+                  {currency}
+                  {totalRevenue.toLocaleString("en-IN")}
+                </h3>
+              </div>
+            </div>
+            <div className="col-6 col-lg-3">
+              <div className="vc-admin-card h-100">
+                <div className="d-flex align-items-center justify-content-between mb-1">
+                  <small className="vc-admin-muted">Products</small>
+                  <FaShippingFast color="#f59e0b" />
+                </div>
+                <h3 className="fw-bold m-0">{products.length}</h3>
+              </div>
+            </div>
+            <div className="col-6 col-lg-3">
+              <div className="vc-admin-card h-100">
+                <div className="d-flex align-items-center justify-content-between mb-1">
+                  <small className="vc-admin-muted">Delivered</small>
+                  <FaCheckCircle color="#2563eb" />
+                </div>
+                <h3 className="fw-bold m-0">{deliveredCount}</h3>
+              </div>
+            </div>
+          </div>
+
+          {/* Navigation Tabs */}
+          <div className="vc-admin-tabs mb-4">
+            <button
+              type="button"
+              className={`btn btn-sm ${activeTab === "orders" ? "btn-danger" : "btn-outline-secondary"}`}
+              onClick={() => setActiveTab("orders")}
+            >
+              Orders ({allOrders.length})
+            </button>
+            <button
+              type="button"
+              className={`btn btn-sm ${activeTab === "products" ? "btn-danger" : "btn-outline-secondary"}`}
+              onClick={() => setActiveTab("products")}
+            >
+              Products ({products.length})
+            </button>
+            <button
+              type="button"
+              className={`btn btn-sm d-inline-flex align-items-center gap-1 ${
+                activeTab === "users" ? "btn-danger" : "btn-outline-secondary"
+              }`}
+              onClick={() => setActiveTab("users")}
+            >
+              <FaUsers /> Customers ({usersList.length})
+            </button>
+          </div>
+
+          {/* ORDERS TAB */}
+          {activeTab === "orders" && (
+            <div className="vc-admin-card">
+              <div className="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+                <input
+                  type="search"
+                  className="form-control vc-admin-input"
+                  style={{ maxWidth: "340px" }}
+                  placeholder="Search order ID, customer, email, city..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                <div className="d-flex flex-wrap gap-1">
+                  {["All", ...ORDER_STATUSES].map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      className={`vc-pill-filter ${statusFilter === st ? "is-active" : ""}`}
+                      onClick={() => setStatusFilter(st)}
+                    >
+                      {st}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {filteredOrders.length === 0 ? (
+                <div className="text-center py-5">
+                  <p className="vc-admin-muted m-0">No orders match the selected filters.</p>
+                </div>
+              ) : (
+                <div className="table-responsive">
+                  <table className="table align-middle mb-0" style={{ color: "inherit" }}>
+                    <thead>
+                      <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredOrders.map((order) => (
+                        <tr key={order._id}>
+                          <td>
+                            <strong style={{ fontSize: "0.85rem" }}>{order._id}</strong>
+                            <div className="vc-admin-muted" style={{ fontSize: "0.75rem" }}>
+                              {new Date(order.date || order.createdAt || Date.now()).toLocaleDateString()}
+                            </div>
+                          </td>
+                          <td>
+                            <div className="fw-semibold" style={{ fontSize: "0.88rem" }}>
+                              {order.address?.firstName} {order.address?.lastName}
+                            </div>
+                            <div className="vc-admin-muted" style={{ fontSize: "0.76rem" }}>
+                              {order.address?.city || "—"}
+                            </div>
+                          </td>
+                          <td>{order.items?.length || 0}</td>
+                          <td className="fw-bold" style={{ color: "#e63946" }}>
+                            {currency}
+                            {order.amount}
+                          </td>
+                          <td style={{ fontSize: "0.82rem" }}>{order.paymentMethod || "COD"}</td>
+                          <td>
+                            <select
+                              className="form-select form-select-sm vc-admin-select"
+                              style={{ minWidth: "155px" }}
+                              value={order.status || "Order Placed"}
+                              onChange={(e) => handleStatusChange(order, e.target.value)}
+                            >
+                              {ORDER_STATUSES.map((st) => (
+                                <option key={st} value={st}>
+                                  {st}
+                                </option>
+                              ))}
+                            </select>
+                          </td>
+                          <td className="text-end">
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1"
+                              onClick={() => setSelectedOrder(order)}
+                            >
+                              <FaEye /> View
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* PRODUCTS TAB */}
+          {activeTab === "products" && (
+            <div className="row g-4">
+              <div className="col-12 col-lg-5">
+                <div className="vc-admin-card">
+                  <h5 className="fw-bold mb-3 d-flex align-items-center gap-2">
+                    <FaPlus color="#e63946" /> Add New Product
+                  </h5>
+                  <form onSubmit={handleAddProduct} className="d-flex flex-column gap-3">
+                    <input
+                      className="form-control vc-admin-input"
+                      placeholder="Product Name *"
+                      value={prodName}
+                      onChange={(e) => setProdName(e.target.value)}
+                      required
+                    />
+                    <textarea
+                      className="form-control vc-admin-input"
+                      rows={2}
+                      placeholder="Description *"
+                      value={prodDesc}
+                      onChange={(e) => setProdDesc(e.target.value)}
+                      required
+                    />
+                    <div className="row g-2">
+                      <div className="col-6">
+                        <input
+                          type="number"
+                          className="form-control vc-admin-input"
+                          placeholder="Price (₹) *"
+                          value={prodPrice}
+                          onChange={(e) => setProdPrice(e.target.value)}
+                          required
+                        />
+                      </div>
+                      <div className="col-6">
+                        <input
+                          type="number"
+                          className="form-control vc-admin-input"
+                          placeholder="Stock *"
+                          value={prodStock}
+                          onChange={(e) => setProdStock(e.target.value)}
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div className="row g-2">
+                      <div className="col-6">
                         <select
-                          className="form-select form-select-sm"
-                          value={order.status || "Order Placed"}
-                          onChange={(e) => handleStatusChange(order, e.target.value)}
-                          style={{ minWidth: "150px" }}
+                          className="form-select vc-admin-select"
+                          value={prodCategory}
+                          onChange={(e) => setProdCategory(e.target.value)}
                         >
-                          {ORDER_STATUSES.map((s) => (
-                            <option key={s} value={s}>
-                              {s}
-                            </option>
-                          ))}
+                          <option value="Men">Men</option>
+                          <option value="Women">Women</option>
+                          <option value="Kids">Kids</option>
                         </select>
-                      </td>
-                      <td>
-                        <div className="d-flex gap-2">
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-outline-dark d-inline-flex align-items-center gap-1"
-                            onClick={() => setSelectedOrder(order)}
-                          >
-                            <FaEye size={12} /> Details
-                          </button>
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1"
-                            onClick={() => navigate(`/track/${order._id}`)}
-                          >
-                            <FaShippingFast size={12} /> Track
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
-        </div>
-      )}
+                      </div>
+                      <div className="col-6">
+                        <select
+                          className="form-select vc-admin-select"
+                          value={prodSubCategory}
+                          onChange={(e) => setProdSubCategory(e.target.value)}
+                        >
+                          <option value="Topwear">Topwear</option>
+                          <option value="Bottomwear">Bottomwear</option>
+                          <option value="Winterwear">Winterwear</option>
+                          <option value="Summerwear">Summerwear</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div className="d-flex flex-wrap gap-2 align-items-center">
+                      <small className="vc-admin-muted me-1">Sizes:</small>
+                      {["S", "M", "L", "XL", "XXL"].map((sz) => (
+                        <button
+                          key={sz}
+                          type="button"
+                          className={`vc-pill-filter ${prodSizes.includes(sz) ? "is-active" : ""}`}
+                          onClick={() => toggleSize(sz)}
+                        >
+                          {sz}
+                        </button>
+                      ))}
+                    </div>
+                    <label className="d-flex align-items-center gap-2" style={{ fontSize: "0.86rem" }}>
+                      <input
+                        type="checkbox"
+                        checked={prodBestseller}
+                        onChange={(e) => setProdBestseller(e.target.checked)}
+                      />
+                      <span>Mark as Bestseller</span>
+                    </label>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="form-control vc-admin-input"
+                      onChange={(e) => setProdImage(e.target.files?.[0] || null)}
+                      required
+                    />
+                    <button
+                      type="submit"
+                      disabled={addingProduct}
+                      className="btn btn-danger fw-bold"
+                    >
+                      {addingProduct ? "Uploading..." : "Add Product"}
+                    </button>
+                  </form>
+                </div>
+              </div>
 
-      {/* Users / Customers Table */}
-      {activeTab === "users" && (
-        <div
-          className="p-3 rounded-4 table-responsive"
-          style={{
-            border: "1px solid rgba(128,128,128,0.22)",
-            background: "var(--card-bg-color)",
-            color: "var(--text-color)",
-          }}
-        >
-          {usersList.length === 0 ? (
-            <div className="text-center py-5 text-muted">
-              No customer records yet.
+              <div className="col-12 col-lg-7">
+                <div className="vc-admin-card">
+                  <h5 className="fw-bold mb-3">Catalog ({products.length})</h5>
+                  <div className="table-responsive" style={{ maxHeight: "520px" }}>
+                    <table className="table align-middle mb-0" style={{ color: "inherit" }}>
+                      <thead>
+                        <tr>
+                          <th>Product</th>
+                          <th>Category</th>
+                          <th>Price</th>
+                          <th>Stock</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {products.map((p) => (
+                          <tr key={p._id}>
+                            <td>
+                              <div className="d-flex align-items-center gap-2">
+                                <img
+                                  src={Array.isArray(p.image) ? p.image[0] : p.image}
+                                  alt={p.name}
+                                  style={{
+                                    width: "40px",
+                                    height: "46px",
+                                    objectFit: "cover",
+                                    borderRadius: "6px",
+                                  }}
+                                />
+                                <span className="fw-semibold" style={{ fontSize: "0.86rem" }}>
+                                  {p.name}
+                                </span>
+                              </div>
+                            </td>
+                            <td style={{ fontSize: "0.82rem" }}>{p.category}</td>
+                            <td className="fw-bold" style={{ color: "#e63946" }}>
+                              {currency}
+                              {p.price}
+                            </td>
+                            <td>{p.stock ?? "—"}</td>
+                            <td className="text-end">
+                              <button
+                                type="button"
+                                className="btn btn-sm btn-outline-danger"
+                                onClick={() => handleDeleteProduct(p._id)}
+                                aria-label={`Delete ${p.name}`}
+                              >
+                                <FaTrash size={12} />
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
             </div>
-          ) : (
-            <table className="table align-middle mb-0">
-              <thead>
-                <tr>
-                  <th>Customer Name</th>
-                  <th>Email</th>
-                  <th>Phone</th>
-                  <th>Location</th>
-                  <th>Orders</th>
-                  <th>Total Spent</th>
-                </tr>
-              </thead>
-              <tbody>
-                {usersList.map((u, idx) => (
-                  <tr key={`${u.email}-${idx}`}>
-                    <td>
-                      <strong>{u.name}</strong>
-                    </td>
-                    <td>{u.email}</td>
-                    <td>{u.phone}</td>
-                    <td>{u.location}</td>
-                    <td>{u.ordersCount}</td>
-                    <td>
-                      <strong style={{ color: "#e63946" }}>
-                        {currency}
-                        {u.totalSpent}
-                      </strong>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           )}
-        </div>
+
+          {/* CUSTOMERS TAB */}
+          {activeTab === "users" && (
+            <div className="vc-admin-card">
+              <h5 className="fw-bold mb-3">Customers &amp; Registered Users</h5>
+              <div className="table-responsive">
+                <table className="table align-middle mb-0" style={{ color: "inherit" }}>
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Location</th>
+                      <th>Orders</th>
+                      <th>Total Spent</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {usersList.map((u, idx) => (
+                      <tr key={idx}>
+                        <td className="fw-semibold">{u.name}</td>
+                        <td>{u.email}</td>
+                        <td>{u.phone}</td>
+                        <td>{u.location}</td>
+                        <td>{u.ordersCount}</td>
+                        <td className="fw-bold" style={{ color: "#e63946" }}>
+                          {currency}
+                          {u.totalSpent}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </main>
       )}
 
       {/* Order Detail Modal */}
@@ -433,21 +813,13 @@ const AdminPanel = () => {
           className="vc-modal-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label="Order Details"
           onClick={() => setSelectedOrder(null)}
         >
-          <div
-            className="vc-modal-card"
-            style={{ width: "min(640px, 100%)" }}
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="vc-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="d-flex justify-content-between align-items-center mb-3">
               <div>
-                <h4 className="fw-bold m-0">Order {selectedOrder._id}</h4>
-                <small className="text-muted">
-                  Status: <strong>{selectedOrder.status || "Order Placed"}</strong> &bull;{" "}
-                  {selectedOrder.paymentMethod || "COD"}
-                </small>
+                <span className="vc-modal-kicker">Order Details</span>
+                <h4 className="fw-bold m-0">{selectedOrder._id}</h4>
               </div>
               <button
                 type="button"
@@ -457,44 +829,25 @@ const AdminPanel = () => {
                 Close
               </button>
             </div>
-
-            <div className="p-3 rounded-3 mb-3 bg-light" style={{ fontSize: "0.88rem" }}>
-              <strong>Customer &amp; Shipping:</strong>
-              <div>
-                {selectedOrder.address?.firstName} {selectedOrder.address?.lastName} (
-                {selectedOrder.address?.phone || "No phone"})
-              </div>
-              <div className="text-muted">
-                {selectedOrder.address?.email} &bull;{" "}
-                {[
-                  selectedOrder.address?.street,
-                  selectedOrder.address?.city,
-                  selectedOrder.address?.state,
-                  selectedOrder.address?.pincode,
-                  selectedOrder.address?.country,
-                ]
-                  .filter(Boolean)
-                  .join(", ")}
-              </div>
-            </div>
-
+            <p className="mb-2">
+              <strong>Customer:</strong> {selectedOrder.address?.firstName}{" "}
+              {selectedOrder.address?.lastName} ({selectedOrder.address?.email})
+            </p>
+            <p className="mb-3">
+              <strong>Address:</strong> {selectedOrder.address?.street},{" "}
+              {selectedOrder.address?.city}, {selectedOrder.address?.state} -{" "}
+              {selectedOrder.address?.pincode}
+            </p>
             <div className="d-flex flex-column gap-2 mb-3">
               {(selectedOrder.items || []).map((item, i) => (
                 <div
                   key={i}
-                  className="d-flex align-items-center gap-3 p-2 rounded-3 border"
+                  className="d-flex justify-content-between align-items-center p-2 rounded-3"
+                  style={{ border: "1px solid rgba(128,128,128,0.2)" }}
                 >
-                  <img
-                    src={item.image?.[0]}
-                    alt={item.name}
-                    style={{ width: "54px", height: "64px", objectFit: "cover", borderRadius: "8px" }}
-                  />
-                  <div className="flex-grow-1">
-                    <strong>{item.name}</strong>
-                    <div className="text-muted" style={{ fontSize: "0.82rem" }}>
-                      Size: {item.size || "M"} &bull; Qty: {item.quantity}
-                    </div>
-                  </div>
+                  <span>
+                    {item.name} (Size {item.size}) × {item.quantity}
+                  </span>
                   <strong>
                     {currency}
                     {item.price * item.quantity}
@@ -502,22 +855,12 @@ const AdminPanel = () => {
                 </div>
               ))}
             </div>
-
             <div className="d-flex justify-content-between align-items-center">
-              <strong style={{ fontSize: "1.1rem" }}>
-                Total: <span style={{ color: "#e63946" }}>{currency}{selectedOrder.amount}</span>
+              <span>Status: {selectedOrder.status || "Order Placed"}</span>
+              <strong style={{ fontSize: "1.15rem", color: "#e63946" }}>
+                Total: {currency}
+                {selectedOrder.amount}
               </strong>
-              <button
-                type="button"
-                className="btn btn-danger btn-sm"
-                onClick={() => {
-                  const id = selectedOrder._id;
-                  setSelectedOrder(null);
-                  navigate(`/track/${id}`);
-                }}
-              >
-                Open Live Tracker
-              </button>
             </div>
           </div>
         </div>
