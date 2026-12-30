@@ -9,8 +9,22 @@ export const placeOrder = async (req, res) => {
     const { items, amount, address } = req.body;
     const userId = req.userId;
 
+    if (!Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Order must contain at least one item"
+      });
+    }
+
     // 🔹 CHECK AND UPDATE PRODUCT STOCK
     for (let item of items) {
+      const qty = Number(item.quantity);
+      if (!Number.isInteger(qty) || qty <= 0) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid item quantity"
+        });
+      }
 
       const product = await productModel.findById(item._id);
 
@@ -21,7 +35,7 @@ export const placeOrder = async (req, res) => {
         });
       }
 
-      if (product.stock < item.quantity) {
+      if (product.stock < qty) {
         return res.status(400).json({
           success: false,
           message: `${product.name} is out of stock`
@@ -29,8 +43,7 @@ export const placeOrder = async (req, res) => {
       }
 
       // reduce stock
-      product.stock -= item.quantity;
-console.log("Saving order for user:", userId);
+      product.stock -= qty;
       await product.save();
     }
 
@@ -98,24 +111,29 @@ export const userorder = async (req, res) => {
 };
 
 
-export const trackOrder = async (req,res)=>{
-  try{
+export const trackOrder = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const order = await Order.findById(id);
 
-    const {id} = req.params
-
-    const order = await Order.findById(id)
-
-    if(!order){
+    if (!order) {
       return res.status(404).json({
-        success:false,
-        message:"Order not found"
-      })
+        success: false,
+        message: "Order not found",
+      });
+    }
+
+    if (String(order.userId) !== String(req.userId)) {
+      return res.status(403).json({
+        success: false,
+        message: "Not authorized to view this order",
+      });
     }
 
     res.status(200).json({
-      success:true,
-      order
-    })
+      success: true,
+      order,
+    });
 
   }catch(error){
 
