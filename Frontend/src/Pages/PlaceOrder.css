@@ -29,8 +29,9 @@
   margin: 0;
   padding: 0.5rem 0.9rem;
   border-radius: 999px;
-  border: 1px solid rgba(128, 128, 128, 0.22);
-  background: var(--card-bg-color);
+  border: 1.5px solid color-mix(in srgb, var(--text-color, #111827) 18%, transparent);
+  background: color-mix(in srgb, var(--bg-color, #ffffff) 94%, var(--text-color, #111827) 6%);
+  color: var(--text-color, #111827);
 }
 
 .vc-checkout-steps li {
@@ -76,10 +77,10 @@
 .vc-checkout-card {
   padding: 1.5rem;
   border-radius: 18px;
-  border: 1px solid rgba(128, 128, 128, 0.22);
-  background: var(--card-bg-color);
-  color: var(--text-color);
-  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.25);
+  border: 1.5px solid color-mix(in srgb, var(--text-color, #111827) 18%, transparent);
+  background: color-mix(in srgb, var(--bg-color, #ffffff) 95%, var(--text-color, #111827) 5%);
+  color: var(--text-color, #111827);
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.28);
 }
 
 .vc-card-head {
@@ -113,19 +114,42 @@
   opacity: 0.85;
 }
 
-.vc-input {
+.vc-input,
+.vc-promo-box .form-control,
+.vc-promo-box .input-group-text,
+.vc-checkout-page .form-select {
   border-radius: 10px;
   padding: 0.58rem 0.8rem;
-  border: 1px solid rgba(128, 128, 128, 0.28);
-  background: transparent;
-  color: inherit;
+  border: 1.5px solid color-mix(in srgb, var(--text-color, #111827) 24%, transparent);
+  background-color: var(--bg-color, #ffffff);
+  color: var(--text-color, #111827);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.vc-input:focus {
+.vc-promo-box .input-group-text {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  padding: 0.45rem 0.7rem;
+  background-color: color-mix(in srgb, var(--bg-color, #ffffff) 90%, var(--text-color, #111827) 10%);
+}
+
+.vc-promo-box .form-control {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  padding: 0.45rem 0.75rem;
+}
+
+.vc-input::placeholder,
+.vc-promo-box .form-control::placeholder {
+  color: color-mix(in srgb, var(--text-color, #111827) 48%, transparent);
+}
+
+.vc-input:focus,
+.vc-promo-box .form-control:focus {
   border-color: #e63946;
-  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
-  background: transparent;
-  color: inherit;
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.16);
+  background-color: var(--bg-color, #ffffff);
+  color: var(--text-color, #111827);
 }
 
 .vc-save-addr {
@@ -155,7 +179,9 @@
   gap: 0.65rem;
   padding: 0.85rem 0.95rem;
   border-radius: 12px;
-  border: 1px solid rgba(128, 128, 128, 0.28);
+  border: 1.5px solid color-mix(in srgb, var(--text-color, #111827) 20%, transparent);
+  background: var(--bg-color, #ffffff);
+  color: var(--text-color, #111827);
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -167,7 +193,7 @@
 
 .vc-option-card.is-selected {
   border: 2px solid #e63946;
-  background: rgba(230, 57, 70, 0.06);
+  background: color-mix(in srgb, #e63946 9%, var(--bg-color, #ffffff));
 }
 
 .vc-option-body {
@@ -214,9 +240,10 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem;
+  padding: 0.55rem;
   border-radius: 10px;
-  border: 1px solid rgba(128, 128, 128, 0.16);
+  background: var(--bg-color, #ffffff);
+  border: 1.5px solid color-mix(in srgb, var(--text-color, #111827) 15%, transparent);
 }
 
 .vc-summary-thumb {
@@ -252,8 +279,8 @@
 .vc-promo-box {
   padding: 0.75rem;
   border-radius: 12px;
-  background: rgba(128, 128, 128, 0.06);
-  border: 1px dashed rgba(128, 128, 128, 0.28);
+  background: color-mix(in srgb, var(--bg-color, #ffffff) 92%, var(--text-color, #111827) 8%);
+  border: 1.5px solid color-mix(in srgb, var(--text-color, #111827) 18%, transparent);
 }
 
 .vc-promo-chip {
