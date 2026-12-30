@@ -104,15 +104,18 @@ const Nav = () => {
               </Link>
             </div>
 
-            <div className="col-6 d-lg-none text-end">
+            <div className="col-6 d-lg-none d-flex justify-content-end">
               <button
                 type="button"
-                className="btn"
+                className={`vc-burger-btn ${mobileMenuOpen ? "is-open" : ""}`}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                style={{ fontSize: "26px", color: fg }}
+                style={{ color: fg }}
                 aria-label="Toggle navigation"
+                aria-expanded={mobileMenuOpen}
               >
-                &#9776;
+                <span className="vc-burger-line" />
+                <span className="vc-burger-line" />
+                <span className="vc-burger-line" />
               </button>
             </div>
 

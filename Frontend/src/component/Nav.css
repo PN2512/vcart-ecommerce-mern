@@ -632,3 +632,51 @@ nav {
   background-color: var(--nav-color);
   color: var(--nav-text-color);
 }
+
+
+/* ================================
+   NEAT & CLEAN MOBILE BURGER ICON
+================================ */
+.vc-burger-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1.5px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.vc-burger-btn:hover {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  border-color: color-mix(in srgb, currentColor 48%, transparent);
+}
+
+.vc-burger-line {
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: currentColor;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  transform-origin: center;
+}
+
+.vc-burger-btn.is-open .vc-burger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.vc-burger-btn.is-open .vc-burger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.vc-burger-btn.is-open .vc-burger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
