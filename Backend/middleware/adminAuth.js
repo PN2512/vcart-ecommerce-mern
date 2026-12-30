@@ -2,28 +2,23 @@ import jwt from "jsonwebtoken";
 
 const adminAuth = (req, res, next) => {
   try {
-    const tokan = req.cookies.adminToken// get token from cookie
-    if (!tokan) {
+    const token = req.cookies.adminToken;
+    if (!token) {
       return res.status(401).json({ message: "Not authorized. Login again." });
     }
 
-    const decoded = jwt.verify(tokan, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // Only allow admin email
     if (decoded.email !== process.env.ADMIN_EMAIL) {
       return res.status(403).json({ message: "Access denied. Not admin." });
     }
 
-    req.adminEmail = decoded.email; // attach admin email to request
+    req.adminEmail = decoded.email;
     next();
   } catch (error) {
-    console.log("Admin Auth Error:", error);
-    return res.status(500).json({ message: "Internal Server Error" });
+    console.log("Admin Auth Error:", error.message);
+    return res.status(401).json({ message: "Invalid or expired admin session." });
   }
 };
 
 export default adminAuth;
-
-
-
-

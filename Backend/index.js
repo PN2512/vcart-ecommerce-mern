@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 dotenv.config();
 
+import mongoose from "mongoose";
 import connectDb from "./Config/db.js";
 import cookieParser from "cookie-parser";
 import authRoutes from "./Routes/authRoutes.js";
@@ -15,8 +16,16 @@ import contactRoute from "./Routes/contactRoute.js";
 const port = process.env.PORT || 8000;
 const app = express();
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.disable("x-powered-by");
+app.use((_req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  next();
+});
+
+app.use(express.json({ limit: "1mb" }));
+app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 app.use(cookieParser());
 
 const allowedOrigins = [
@@ -35,7 +44,7 @@ app.use(
       ) {
         callback(null, true);
       } else {
-        callback(null, true);
+        callback(new Error("Not allowed by CORS"));
       }
     },
     credentials: true,
@@ -56,6 +65,13 @@ app.use("/api/contact", contactRoute);
 
 app.get("/", (_req, res) => {
   res.json({ status: "ok", message: "VCart E-Commerce Backend API" });
+});
+
+app.get("/api/health", (_req, res) => {
+  res.json({
+    status: "ok",
+    db: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+  });
 });
 
 if (!process.env.VERCEL) {
