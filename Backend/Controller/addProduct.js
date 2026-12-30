@@ -4,7 +4,7 @@ import uploadOnCloudinary from "../Config/cloudinary.js";
 const addProduct = async (req, res) => {
   try {
 
-    const { name, description, price, category, subCategory, sizes, bestseller } = req.body;
+    const { name, description, price, category, subCategory, sizes, bestseller, stock } = req.body;
 
     let images = [];
 
@@ -38,8 +38,9 @@ const addProduct = async (req, res) => {
       price: Number(price),
       category,
       subCategory,
-      sizes: JSON.parse(sizes),
+      sizes: sizes ? JSON.parse(sizes) : ["S", "M", "L"],
       bestseller: bestseller === "true",
+      stock: stock !== undefined && stock !== "" ? Number(stock) : 10,
       image: images,
       date: Date.now()
     };

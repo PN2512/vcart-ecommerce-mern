@@ -5,6 +5,7 @@ import {
   FaArrowLeft,
   FaBoxOpen,
   FaCheckCircle,
+  FaEdit,
   FaEye,
   FaLock,
   FaMoneyBillWave,
@@ -55,7 +56,7 @@ const AdminPanel = () => {
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
 
-  // Add product state
+  // Add / Edit product state
   const [prodName, setProdName] = useState("");
   const [prodDesc, setProdDesc] = useState("");
   const [prodPrice, setProdPrice] = useState("");
@@ -64,8 +65,10 @@ const AdminPanel = () => {
   const [prodStock, setProdStock] = useState("10");
   const [prodSizes, setProdSizes] = useState(["S", "M", "L", "XL"]);
   const [prodBestseller, setProdBestseller] = useState(false);
-  const [prodImage, setProdImage] = useState(null);
+  const [prodImages, setProdImages] = useState({ image1: null, image2: null, image3: null, image4: null });
   const [addingProduct, setAddingProduct] = useState(false);
+  const [editingProduct, setEditingProduct] = useState(null);
+  const [productSearch, setProductSearch] = useState("");
 
   const checkAdminSession = async () => {
     if (!serverUrl) {
@@ -253,10 +256,36 @@ const AdminPanel = () => {
     );
   };
 
-  const handleAddProduct = async (e) => {
+  const resetProductForm = () => {
+    setEditingProduct(null);
+    setProdName("");
+    setProdDesc("");
+    setProdPrice("");
+    setProdCategory("Men");
+    setProdSubCategory("Topwear");
+    setProdStock("10");
+    setProdSizes(["S", "M", "L", "XL"]);
+    setProdBestseller(false);
+    setProdImages({ image1: null, image2: null, image3: null, image4: null });
+  };
+
+  const startEditProduct = (product) => {
+    setEditingProduct(product);
+    setProdName(product.name || "");
+    setProdDesc(product.description || "");
+    setProdPrice(String(product.price ?? ""));
+    setProdCategory(product.category || "Men");
+    setProdSubCategory(product.subCategory || "Topwear");
+    setProdStock(String(product.stock ?? 10));
+    setProdSizes(Array.isArray(product.sizes) && product.sizes.length ? product.sizes : ["S", "M", "L"]);
+    setProdBestseller(Boolean(product.bestseller));
+    setProdImages({ image1: null, image2: null, image3: null, image4: null });
+  };
+
+  const handleSaveProduct = async (e) => {
     e.preventDefault();
-    if (!prodImage) {
-      toast.warning("Please select a product image");
+    if (!editingProduct && !prodImages.image1) {
+      toast.warning("Please select at least the main product image (Image 1)");
       return;
     }
     setAddingProduct(true);
@@ -270,38 +299,80 @@ const AdminPanel = () => {
       fd.append("stock", prodStock);
       fd.append("sizes", JSON.stringify(prodSizes));
       fd.append("bestseller", String(prodBestseller));
-      fd.append("image1", prodImage);
-
-      const res = await axios.post(`${serverUrl}/api/product/add`, fd, {
-        withCredentials: true,
-        headers: { "Content-Type": "multipart/form-data" },
+      ["image1", "image2", "image3", "image4"].forEach((key) => {
+        if (prodImages[key]) fd.append(key, prodImages[key]);
       });
-      if (res.status === 201 || res.data?._id) {
-        toast.success("Product added!");
-        setProdName("");
-        setProdDesc("");
-        setProdPrice("");
-        setProdImage(null);
-        getProducts();
+
+      if (editingProduct) {
+        const res = await axios.patch(
+          `${serverUrl}/api/product/pUpdate/${editingProduct._id}`,
+          fd,
+          { withCredentials: true, headers: { "Content-Type": "multipart/form-data" } }
+        );
+        if (res.data?.success || res.status === 200) {
+          toast.success("Product details updated!");
+          resetProductForm();
+          getProducts();
+        }
+      } else {
+        const res = await axios.post(`${serverUrl}/api/product/add`, fd, {
+          withCredentials: true,
+          headers: { "Content-Type": "multipart/form-data" },
+        });
+        if (res.data?.success || res.status === 201 || res.data?._id) {
+          toast.success("Product added!");
+          resetProductForm();
+          getProducts();
+        }
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || "Failed to add product");
+      toast.error(err.response?.data?.message || "Failed to save product");
     } finally {
       setAddingProduct(false);
     }
   };
 
-  const handleDeleteProduct = async (id) => {
+  const handleQuickStockIncrease = async (product, delta = 5) => {
     try {
-      await axios.delete(`${serverUrl}/api/product/deleteP/${id}`, {
+      const nextStock = Math.max(0, Number(product.stock || 0) + delta);
+      const fd = new FormData();
+      fd.append("stock", String(nextStock));
+      const res = await axios.patch(`${serverUrl}/api/product/pUpdate/${product._id}`, fd, {
         withCredentials: true,
       });
-      toast.success("Product deleted");
+      if (res.data?.success || res.status === 200) {
+        toast.success(`${product.name} stock updated to ${nextStock}`);
+        getProducts();
+      }
+    } catch {
+      toast.error("Failed to update stock");
+    }
+  };
+
+  const handleDeleteProduct = async (product) => {
+    if (!window.confirm(`Remove "${product.name}" from the catalog?`)) return;
+    try {
+      await axios.delete(`${serverUrl}/api/product/deleteP/${product._id}`, {
+        withCredentials: true,
+      });
+      toast.success("Product removed");
+      if (editingProduct?._id === product._id) resetProductForm();
       getProducts();
     } catch {
       toast.error("Failed to delete product");
     }
   };
+
+  const filteredProducts = useMemo(() => {
+    const q = productSearch.trim().toLowerCase();
+    if (!q) return products;
+    return products.filter(
+      (p) =>
+        p.name?.toLowerCase().includes(q) ||
+        p.category?.toLowerCase().includes(q) ||
+        p.subCategory?.toLowerCase().includes(q)
+    );
+  }, [products, productSearch]);
 
   const toggleTheme = () => {
     if (bgColor === "#ffffff") {
@@ -604,10 +675,22 @@ const AdminPanel = () => {
             <div className="row g-4">
               <div className="col-12 col-lg-5">
                 <div className="vc-admin-card">
-                  <h5 className="fw-bold mb-3 d-flex align-items-center gap-2">
-                    <FaPlus color="#e63946" /> Add New Product
-                  </h5>
-                  <form onSubmit={handleAddProduct} className="d-flex flex-column gap-3">
+                  <div className="d-flex justify-content-between align-items-center mb-3">
+                    <h5 className="fw-bold m-0 d-flex align-items-center gap-2">
+                      {editingProduct ? <FaEdit color="#e63946" /> : <FaPlus color="#e63946" />}
+                      {editingProduct ? "Edit Product Details" : "Add New Product"}
+                    </h5>
+                    {editingProduct && (
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-outline-secondary"
+                        onClick={resetProductForm}
+                      >
+                        Cancel Edit
+                      </button>
+                    )}
+                  </div>
+                  <form onSubmit={handleSaveProduct} className="d-flex flex-column gap-3">
                     <input
                       className="form-control vc-admin-input"
                       placeholder="Product Name *"
@@ -617,14 +700,17 @@ const AdminPanel = () => {
                     />
                     <textarea
                       className="form-control vc-admin-input"
-                      rows={2}
-                      placeholder="Description *"
+                      rows={3}
+                      placeholder="Detailed product description *"
                       value={prodDesc}
                       onChange={(e) => setProdDesc(e.target.value)}
                       required
                     />
                     <div className="row g-2">
                       <div className="col-6">
+                        <label className="form-label mb-1" style={{ fontSize: "0.75rem" }}>
+                          Price (₹) *
+                        </label>
                         <input
                           type="number"
                           className="form-control vc-admin-input"
@@ -635,8 +721,12 @@ const AdminPanel = () => {
                         />
                       </div>
                       <div className="col-6">
+                        <label className="form-label mb-1" style={{ fontSize: "0.75rem" }}>
+                          Stock Quantity *
+                        </label>
                         <input
                           type="number"
+                          min="0"
                           className="form-control vc-admin-input"
                           placeholder="Stock *"
                           value={prodStock}
@@ -691,19 +781,41 @@ const AdminPanel = () => {
                       />
                       <span>Mark as Bestseller</span>
                     </label>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="form-control vc-admin-input"
-                      onChange={(e) => setProdImage(e.target.files?.[0] || null)}
-                      required
-                    />
+                    <div className="row g-2">
+                      {["image1", "image2", "image3", "image4"].map((key, idx) => (
+                        <div key={key} className="col-6">
+                          <label className="form-label mb-1" style={{ fontSize: "0.72rem" }}>
+                            {idx === 0
+                              ? editingProduct
+                                ? "Replace Main Image"
+                                : "Main Image *"
+                              : `Gallery Image ${idx + 1}`}
+                          </label>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="form-control form-control-sm vc-admin-input"
+                            onChange={(e) =>
+                              setProdImages((prev) => ({
+                                ...prev,
+                                [key]: e.target.files?.[0] || null,
+                              }))
+                            }
+                            required={!editingProduct && idx === 0}
+                          />
+                        </div>
+                      ))}
+                    </div>
                     <button
                       type="submit"
                       disabled={addingProduct}
                       className="btn btn-danger fw-bold"
                     >
-                      {addingProduct ? "Uploading..." : "Add Product"}
+                      {addingProduct
+                        ? "Saving..."
+                        : editingProduct
+                          ? "Save Product Changes"
+                          : "Add Product"}
                     </button>
                   </form>
                 </div>
@@ -711,8 +823,18 @@ const AdminPanel = () => {
 
               <div className="col-12 col-lg-7">
                 <div className="vc-admin-card">
-                  <h5 className="fw-bold mb-3">Catalog ({products.length})</h5>
-                  <div className="table-responsive" style={{ maxHeight: "520px" }}>
+                  <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h5 className="fw-bold m-0">Catalog ({filteredProducts.length})</h5>
+                    <input
+                      type="search"
+                      className="form-control form-control-sm vc-admin-input"
+                      style={{ maxWidth: "230px" }}
+                      placeholder="Search products..."
+                      value={productSearch}
+                      onChange={(e) => setProductSearch(e.target.value)}
+                    />
+                  </div>
+                  <div className="table-responsive" style={{ maxHeight: "560px" }}>
                     <table className="table align-middle mb-0" style={{ color: "inherit" }}>
                       <thead>
                         <tr>
@@ -720,11 +842,11 @@ const AdminPanel = () => {
                           <th>Category</th>
                           <th>Price</th>
                           <th>Stock</th>
-                          <th></th>
+                          <th className="text-end">Actions</th>
                         </tr>
                       </thead>
                       <tbody>
-                        {products.map((p) => (
+                        {filteredProducts.map((p) => (
                           <tr key={p._id}>
                             <td>
                               <div className="d-flex align-items-center gap-2">
@@ -738,9 +860,14 @@ const AdminPanel = () => {
                                     borderRadius: "6px",
                                   }}
                                 />
-                                <span className="fw-semibold" style={{ fontSize: "0.86rem" }}>
-                                  {p.name}
-                                </span>
+                                <div>
+                                  <div className="fw-semibold" style={{ fontSize: "0.86rem" }}>
+                                    {p.name}
+                                  </div>
+                                  <small className="vc-admin-muted" style={{ fontSize: "0.72rem" }}>
+                                    {p.subCategory}
+                                  </small>
+                                </div>
                               </div>
                             </td>
                             <td style={{ fontSize: "0.82rem" }}>{p.category}</td>
@@ -748,16 +875,41 @@ const AdminPanel = () => {
                               {currency}
                               {p.price}
                             </td>
-                            <td>{p.stock ?? "—"}</td>
+                            <td>
+                              <div className="d-inline-flex align-items-center gap-1">
+                                <span className="fw-semibold">{p.stock ?? 0}</span>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-outline-success py-0 px-1"
+                                  style={{ fontSize: "0.72rem" }}
+                                  onClick={() => handleQuickStockIncrease(p, 5)}
+                                  title="Increase stock by 5"
+                                >
+                                  +5
+                                </button>
+                              </div>
+                            </td>
                             <td className="text-end">
-                              <button
-                                type="button"
-                                className="btn btn-sm btn-outline-danger"
-                                onClick={() => handleDeleteProduct(p._id)}
-                                aria-label={`Delete ${p.name}`}
-                              >
-                                <FaTrash size={12} />
-                              </button>
+                              <div className="d-inline-flex gap-1">
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-outline-secondary"
+                                  onClick={() => startEditProduct(p)}
+                                  aria-label={`Edit ${p.name}`}
+                                  title="Edit product details"
+                                >
+                                  <FaEdit size={12} />
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-outline-danger"
+                                  onClick={() => handleDeleteProduct(p)}
+                                  aria-label={`Delete ${p.name}`}
+                                  title="Remove product"
+                                >
+                                  <FaTrash size={12} />
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         ))}
