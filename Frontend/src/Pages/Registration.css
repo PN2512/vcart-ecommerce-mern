@@ -329,16 +329,35 @@
    AUTH TABS & BACK LINK
 ========================= */
 .auth-tabs {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
   padding: 5px;
   border-radius: 12px;
   background: #f1f5f9;
   margin-bottom: 18px;
 }
 
+.auth-tab-slider {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  height: calc(100% - 10px);
+  border-radius: 9px;
+  background: #111827;
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.22);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.auth-tab-slider.is-right {
+  transform: translateX(100%);
+}
+
 .auth-tab-btn {
+  position: relative;
+  z-index: 1;
   border: none;
   border-radius: 9px;
   padding: 9px 12px;
@@ -347,13 +366,43 @@
   background: transparent;
   color: #475569;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.25s ease;
 }
 
 .auth-tab-btn.is-active {
-  background: #111827;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.2);
+}
+
+.auth-fade-copy {
+  animation: authCopyFade 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes authCopyFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-name-collapse {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-6px);
+  transition:
+    max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.26s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-name-collapse.is-open {
+  max-height: 92px;
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .back-store-link {

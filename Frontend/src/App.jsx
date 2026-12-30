@@ -83,7 +83,7 @@ const App = () => {
             userdata ? (
               <Navigate to={location.state?.from?.pathname || "/"} replace />
             ) : (
-              <Login />
+              <Login initialMode="login" />
             )
           }
         />
@@ -94,7 +94,7 @@ const App = () => {
             userdata ? (
               <Navigate to={location.state?.from?.pathname || "/"} replace />
             ) : (
-              <Registration />
+              <Login initialMode="signup" />
             )
           }
         />
@@ -105,7 +105,7 @@ const App = () => {
             userdata ? (
               <Navigate to={location.state?.from?.pathname || "/"} replace />
             ) : (
-              <Registration />
+              <Login initialMode="signup" />
             )
           }
         />
